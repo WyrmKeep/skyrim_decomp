@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; a name of the Fallout 4 program database, through bscore/MemoryManager.h; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; sibling symbol file names (the Fallout 4 program database), through bscore/MemoryManager.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the shape follows the matched 0x1e7ce0 (reconstruction/bsscript/BSVMLoadTask_1e7ce0.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MemoryManager, GetThreadScrapHeap, ScrapHeap, Allocate, Deallocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the four functions use is declared, and the image passes GetThreadScrapHeap a zero argument the community header does not have
