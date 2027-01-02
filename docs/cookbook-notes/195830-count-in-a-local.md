@@ -1,8 +1,8 @@
-# 0x195830 ModelLoader::QueueHead
+# 0x195830 QueueHead
 
 <!-- tags: wall/layout, wall/inlining, construct/constructor -->
 
-- Function: 0x195830 ModelLoader::QueueHead
+- Function: 0x195830 QueueHead
 - Label: GUESS(low)
 - Outcome: fixed
 - Cause: prologue-epilogue
@@ -19,7 +19,7 @@ Creating a plain `QueuedFile` leaves out the stores of the derived class. The pa
 
 ## Spelling that fixed it
 
-The parameters are handle, head, priority, parent. The release of a task keeps the lowered count in a named local before it returns it, and the compiler then reserves the first stack slot for it.
+After the loader, which the body does not use, the parameters are handle, head, priority, parent. The release of a task keeps the lowered count in a named local before it returns it, and the compiler then reserves the first stack slot for it.
 
 ```cpp
 const long remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&refCount));

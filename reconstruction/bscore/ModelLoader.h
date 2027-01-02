@@ -2,7 +2,6 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ModelLoader: SYMBOLS(tesv-2013-map)
-// QueueHead, a_handle, a_head, a_priority, a_parent: GUESS(low); QueueHead as in the merged bssystem/QueuedCharacter_198db0.h
 // ModelLoaderQueue, ModelLoaderMap08, Function1966e0, Function196cc0, Function1998c0, Function19dfa0, g_tls_0x5d0, unk00, unk38, lock98, map08, queue10: GUESS(low) STANDIN
 // PriorityUpdater: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_7_f4.cpp:206 (PriorityUpdater; names only)
@@ -17,8 +16,6 @@
 #include <cstddef>
 #include <cstdint>
 
-class QueuedFile;
-class QueuedHead;
 class QueuedReference;
 class TESObjectCELL;
 class TESObjectREFR;
@@ -28,8 +25,6 @@ template <class T>
 class BSPointerHandle;
 template <class T>
 class NiPointer;
-template <class T>
-class BSTSmartPointer;
 
 // Non-zero on the threads that take the removal path below.
 extern __declspec(thread) bool g_tls_0x5d0;
@@ -65,9 +60,6 @@ class ModelLoader
 public:
     void Function1966e0(TESObjectCELL* a_cell);
     void Function196cc0(void* a_arg);
-
-    // Starts loading the head of a reference and hands the load out in a_head.
-    void QueueHead(const BSPointerHandle<TESObjectREFR>& a_handle, BSTSmartPointer<QueuedHead>& a_head, std::uint32_t a_priority, QueuedFile* a_parent);  // compared: 0x195830
 
     std::uint8_t     unk00[0x08];  // 00
     ModelLoaderMap08 map08;        // 08
