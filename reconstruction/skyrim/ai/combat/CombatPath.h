@@ -27,7 +27,8 @@
 // CombatManager::StartDialogue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there a member of CombatDialogueManager
 // BSTTuple: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared only, defined in bscore/BSTTuple_65a5d0.h
 // BSScrapArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
-// CombatPathSpeedController: EXE_RTTI; CombatPath::SetSpeedController, CombatAimController::Function80a280, a_controller: GUESS(low)
+// CombatPathSpeedController: EXE_RTTI
+// CombatPath::SetSpeedController, CombatAimController::Function80a280, a_controller: GUESS(low)
 #pragma once
 
 #include "CombatBehaviorThread.h"
