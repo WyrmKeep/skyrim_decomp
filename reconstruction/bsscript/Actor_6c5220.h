@@ -11,6 +11,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140770000_9_f4.cpp:140 (declares GetMinUseDoor)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140404b30.cpp:404 (declares AsActor)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:53 (the copy constructor of NiPoint3, and its assignment in the next line; read after the match, no other part of this file was used)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d85f40.cpp:151 (declares DoGetCurrentMaxSpeeds)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/ExtraDataList.h:81 (declares IsEmpty)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 include/TESForm.h:100 (declares IsStillLoading)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140df0000_7_f2.cpp:109

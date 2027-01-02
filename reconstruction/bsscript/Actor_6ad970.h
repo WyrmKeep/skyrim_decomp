@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; run-time type information; community headers; the public Fallout 4 sibling decompilation; the sibling symbol map; symbol names of the 2013 map through bssystem/QueuedPromoteQuestTask_3e0a50.h).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; run-time type information; community headers; the public Fallout 4 sibling decompilation; symbol names of the 2013 map, also through bssystem/QueuedPromoteQuestTask_3e0a50.h).
 // Code origin: declarations follow the community headers; offsets and prototypes come from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_f_o2.cpp:199 (declares GetTimeDelta)
@@ -19,7 +19,7 @@
 // AIProcess, HighProcessData, middleLow, middleHigh, high, AIProcess::unk18, AIProcess::unk130, GetHeadtrackTarget, a_target, Set3DUpdateFlag, a_flags, RESET_3D_FLAGS, kHead, kSkeleton, SetActorsDetectionEvent, a_location, a_soundLevel, a_actor, a_ref, PROCESS_TYPE, kHigh, processLevel, Movement, TypeData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // GetTimeDelta: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SetCombatHeadtrackTarget, ClearCombatHeadtrackTarget, Function727f20, Function6f6c10, Function701250, Function702560, Function702720, Function7206c0: GUESS(low); the names the merged units of these addresses give, or their addresses
-// GetCachedMovementSpeeds: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb); as in the merged unmapped/support/ActorProcess_701290.h
+// GetCachedMovementSpeeds: SYMBOLS(tesv-2013-map); as in the merged unmapped/support/ActorProcess_701290.h
 // a_outSpeeds: GUESS(low)
 // HeadtrackType, kCombat, a_type, a_index, a_outType, a_inType, a_weapon, a_leftHand: GUESS(low)
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, value_type, a_handle, a_out: GUESS(low); the name merged units give 0x18ff80
