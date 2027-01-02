@@ -15,9 +15,9 @@
 // BSSystemFileStorage::IsGood: CRASHLOGGER_PDB(59818@2026.10.24)
 // Functionec2170, Functionec2170::first, Functionec2170::second: GUESS(low); the merged unmapped/support/Functionec2170_ec2170.h takes a plain text there, but the function copies a pooled string twice
 // Functionec2310, FormatString, g_format18432c4: GUESS(low); the first two as the merged units name them
-// AddUninitialized: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTArray_ce0a20.h
+// AddUninitialized, BSTArray::Add: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTArray_ce0a20.h
 // BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Free, Add, Clear, iSize, iAllocSize, pBuffer, pAllocator, unk00, a_text, a_rhs, a_name, a_path, a_mode, a_open: GUESS(low)
+// Free, Clear, iSize, iAllocSize, pBuffer, pAllocator, unk00, a_text, a_rhs, a_name, a_path, a_mode, a_open: GUESS(low)
 // a_allocator, a_allocSize, a_itemSize, a_count, a_newCount, a_frontCount, a_shift, a_backCount, a_item, a_storage, a_files, a_buffer, a_size, a_format, count, item, index, i: GUESS(low)
 // thirdFile, secondFile, firstFile, archiveName, files, path, file: GUESS(low)
 // BSStorage, BSSystemFile, WriteBuffer, _refCount, swapBytes, buffer, bWriteToBuffer, file, flags, unknown04, handle, unk30, unk31, goodForRead: GUESS(low) STANDIN; as in the merged bssystem/BSSystemFileStorage_ec3260.h
