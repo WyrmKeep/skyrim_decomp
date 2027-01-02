@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd0cfe0 Functiond0cfe0
-// Adapted bodies: ScriptCall::ScriptCall from the merged thirdparty/scaleform/GASObject_d14b40.h; GASValue::~GASValue from the merged thirdparty/scaleform/GASValue_d0be30.cpp
+// Adapted bodies: ScriptCall::ScriptCall from the merged thirdparty/scaleform/GASObject_d14b40.h; GASValue::~GASValue from the merged thirdparty/scaleform/GASValue_d0be30.cpp (CC0-1.0)
 #include "FreeFunction_d0cfe0.h"
 
 // Calls the getter of a property without arguments, stores what it gives in the result and returns true. Without a getter it

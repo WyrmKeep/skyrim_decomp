@@ -2,28 +2,22 @@
 // Code origin: the body and the cursor follow the merged unmapped/support/FreeFunction_20d450.h (a search in another tree of the same kind), checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: Function2103b0, from LookupLocalizedString_20d450; BTreeCursor_2103b0, from BTreeCursor_20d450 (both unmapped/support/FreeFunction_20d450.h)
-// Function2103b0, TextEntry_2103b0, TextPage_2103b0, CursorItem_2103b0, CursorTail_2103b0, BTreeCursor_2103b0, TextTree_2103b0, Find_20f6e0, Clear, g_textTree_21a3e90: GUESS(low) STANDIN
-// tableId, textId, offset, entries00, count3FC, page00, ptr08, vals00, count10, items00, tail40, unk00, depth1C, i, a_cursor, a_key, a_tableId, a_textId, a_offset: GUESS(low)
+// Function2103b0, TextPage_2103b0, CursorItem_2103b0, CursorTail_2103b0, BTreeCursor_2103b0, TextTree_2103b0, Find_20f6e0, Clear, g_textTree_21a3e90: GUESS(low) STANDIN
+// entries00, count3FC, page00, ptr08, vals00, count10, items00, tail40, i, a_cursor, a_key, a_tableId, a_textId, a_offset: GUESS(low)
+// LeafEntry210d70, Tree210c60, key, unk08, depth: from the included headers, labelled there; that the entries of this tree are those is a guess
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 
-// Where one text of a table lies.
-struct TextEntry_2103b0
-{
-    std::uint32_t tableId;  // 00
-    std::uint32_t textId;   // 04
-    std::uint32_t offset;   // 08
-};
-static_assert(sizeof(TextEntry_2103b0) == 0xC, "TextEntry_2103b0 size");
+#include "LeafEntry210d70.h"
 
 // A page of the tree that holds entries.
 struct TextPage_2103b0
 {
-    TextEntry_2103b0 entries00[85];  // 000
-    std::uint32_t    count3FC;       // 3FC; the highest bit is not part of the number. guess: it marks a page with entries
+    LeafEntry210d70 entries00[85];  // 000, by text and table; the number after the key is the offset of the text
+    std::uint32_t   count3FC;       // 3FC; the highest bit is not part of the number. guess: it marks a page with entries
 };
 static_assert(offsetof(TextPage_2103b0, count3FC) == 0x3FC, "TextPage_2103b0::count3FC offset");
 
@@ -72,17 +66,14 @@ struct BTreeCursor_2103b0
 static_assert(offsetof(BTreeCursor_2103b0, tail40) == 0x40, "BTreeCursor_2103b0::tail40 offset");
 
 // The tree of text entries, ordered by table and text.
-struct TextTree_2103b0
+struct TextTree_2103b0 : Tree210c60<LeafEntry210d70>
 {
     // Finds the entry of a key, or the place where it belongs, and leaves the way there in the cursor.
     // noexcept: (a) the items of the cursor are alive at this call and need their destructors, (b) the exception table of 0x2103b0 has an
     // entry for a later call, the one at the end that destroys the items, and (c) 0x20f6e0 only searches and calls nothing, so it cannot throw.
     bool Find_20f6e0(BTreeCursor_2103b0* a_cursor, const std::uint64_t* a_key) noexcept;  // callee at 0x20f6e0
-
-    std::uint8_t  unk00[0x1C];  // 00
-    std::uint32_t depth1C;      // 1C
 };
-static_assert(offsetof(TextTree_2103b0, depth1C) == 0x1C, "TextTree_2103b0::depth1C offset");
+static_assert(offsetof(TextTree_2103b0, depth) == 0x1C, "TextTree_2103b0::depth offset");
 
 // The merged FreeFunction_20dd20.h, which only deletes the tree, has it as g_objB_21a3e90 with a class without known members.
 extern TextTree_2103b0* g_textTree_21a3e90;  // rva: 0x21a3e90

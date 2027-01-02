@@ -32,6 +32,7 @@ inline std::int32_t CompareEntries(const Entry_3af650* a_left, const Entry_3af65
 
 // Searches the sorted list. a_position becomes the index of the entry, or the index where it belongs when the answer is false.
 // The merged insert of 0x3af3d0 has the same search and uses that place; IndexOf below needs only the answer.
+// BSTSortedArray::FindIndex of the merged bscore/BSTSortedArray_4dbe50.h gives both as well.
 inline bool FindPosition(const EntryList3af500& a_list, const Entry_3af650* a_entry, std::uint32_t& a_position)
 {
     bool found = false;

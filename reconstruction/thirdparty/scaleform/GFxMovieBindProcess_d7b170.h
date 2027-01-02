@@ -21,7 +21,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// The number of a resource of a movie. Declared again because none of the merged ones can be made from a number.
+// The number of a resource of a movie. Declared again because none of the merged ones has a constructor from a number.
 class GFxResourceID
 {
 public:

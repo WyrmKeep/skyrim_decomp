@@ -13,12 +13,12 @@ bool Function2103b0(std::uint32_t a_tableId, std::uint32_t a_textId, std::uint32
     BTreeCursor_2103b0  cursor;
     bool                found = false;
     const std::uint64_t key = (static_cast<std::uint64_t>(a_tableId) << 32) | a_textId;
-    if (g_textTree_21a3e90->Find_20f6e0(&cursor, &key) && cursor.tail40.count10 == g_textTree_21a3e90->depth1C) {
-        const std::uint32_t    last = g_textTree_21a3e90->depth1C - 1u;
+    if (g_textTree_21a3e90->Find_20f6e0(&cursor, &key) && cursor.tail40.count10 == g_textTree_21a3e90->depth) {
+        const std::uint32_t    last = g_textTree_21a3e90->depth - 1u;
         const TextPage_2103b0* page = cursor.items00[last].page00;
         const std::uint32_t    index = cursor.tail40.vals00[last];
         if (index < (page->count3FC & 0x7FFFFFFFu)) {
-            a_offset = page->entries00[index].offset;
+            a_offset = page->entries00[index].unk08;
             found = true;
         }
     }

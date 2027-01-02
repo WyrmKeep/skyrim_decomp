@@ -16,7 +16,7 @@
 struct Entryab4ea0
 {
     // Whether all members but unk04 agree.
-    // noinline: own body at 0xab3ed0; the image calls it out of line from the loop over the entries.
+    // noinline: own body at 0xab3ed0; the image calls it out of line from the loop over the entries. 0xab4ea0 was tried with it only declared and does not match.
     __declspec(noinline) hkBool operator==(const Entryab4ea0& a_other) const
     {
         return unk00 == a_other.unk00 && unk08 == a_other.unk08 && unk18 == a_other.unk18 && unk10 == a_other.unk10 && unk1C == a_other.unk1C && unk20 == a_other.unk20;

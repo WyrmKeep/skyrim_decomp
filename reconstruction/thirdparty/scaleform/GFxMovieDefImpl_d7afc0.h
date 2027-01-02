@@ -39,7 +39,7 @@ struct GArrayDefaultPolicy
 };
 
 // A growing list; only its members are shown. Declared again because the merged ones have the room as a plain number or have no
-// constructor of their own.
+// constructor of their own; the community headers keep it in a policy, as here.
 template <class T>
 class GArray
 {

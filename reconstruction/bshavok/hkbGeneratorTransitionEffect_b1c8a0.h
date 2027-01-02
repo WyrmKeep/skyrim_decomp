@@ -23,8 +23,8 @@
 
 #include "hkbGeneratorTransitionEffect_b1cae0.h"
 
-// An enumeration kept in a smaller integer. Declared again because hkEnum_b03a80 of the included hkbModifierGenerator_b03a80.h and the
-// merged hkEnum classes cannot give their value back as the enumerator.
+// An enumeration kept in a smaller integer. hkEnum_b03a80 of the included hkbModifierGenerator_b03a80.h can only be made from a value;
+// this one can also start without one and be read.
 template <class Enum, class Storage>
 class hkEnum_b1c8a0
 {
@@ -94,6 +94,7 @@ class hkbGeneratorTransitionEffect : public hkbTransitionEffect_b1cae0
 {
 public:
     // How far the transition has come; the meanings are guesses from the times that the stages are found from.
+    // The included hkbGeneratorTransitionEffect_b1cae0.h names them one step later; the first one lasts as long as the blend in, see FindStage.
     enum Stage : std::int8_t
     {
         kStageBlendingIn = 0,

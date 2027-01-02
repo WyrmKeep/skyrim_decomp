@@ -47,10 +47,10 @@ static_assert(offsetof(InlineBytes14082b0, count) == 0x18, "InlineBytes14082b0::
 static_assert(offsetof(InlineBytes14082b0, local) == 0x20, "InlineBytes14082b0::local offset");
 
 // Text with room for 1499 characters in place. The merged InlineText1463e90 has the same layout, but no constructor and no destructor.
-class EncodedText14082b0 : public bnet::impl::FixedString<0x5DC, 1, 1, Alloc_1268070<char>>
+class EncodedText14082b0 : public bnet::impl::FixedString<1500, 1, 1, Alloc_1268070<char>>
 {
 public:
-    static constexpr std::size_t kInlineCapacity = 0x5DB;
+    static constexpr std::size_t kInlineCapacity = 1499;
 
     // Returns the characters for writing, wherever they are kept.
     char* Data() { return heap.capacity() > 0 ? heap.data() : local; }

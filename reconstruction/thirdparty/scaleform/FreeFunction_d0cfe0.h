@@ -8,6 +8,7 @@
 // ScriptLogEnvironment_d0cfe0: GUESS(low) STANDIN; the GASEnvironment of GASValue.h with the member that writes a script error
 // LogScriptError, a_format, g_errorText_1a27ca0: GUESS(low)
 // GASValue, GASValueProperty, GASObject, GASObjectInterface, GASEnvironment, GASObjectFunctionReference, GRefCountBaseGC: from GASValueProperty_d0c220.h and GASValue.h; labelled there
+// Adapted bodies: ScriptCall::ScriptCall from the merged thirdparty/scaleform/GASObject_d14b40.h; GASValue::~GASValue from the merged thirdparty/scaleform/GASValue_d0be30.cpp (CC0-1.0)
 #pragma once
 
 #include <cstddef>

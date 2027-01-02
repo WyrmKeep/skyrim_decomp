@@ -93,7 +93,7 @@ static_assert(offsetof(Attachment, constraint) == 0x70, "constraint offset");
 static_assert(sizeof(Attachment) == 0x78, "Attachment size");
 
 // The attachments of a world. Declared again because the one of hkbAttachmentModifier_b05bb0.h has only Remove and stands on the
-// Attachment there. TransitionList_afc410.h and Objafd810.h compare the two callees under placeholder owners, with
+// Attachment there, and hkbAttachmentManager_afc330 has only the update, with the handles as plain bytes. TransitionList_afc410.h and Objafd810.h compare the two callees under placeholder owners, with
 // views of the attachment that show only some of its members.
 class hkbAttachmentManager
 {

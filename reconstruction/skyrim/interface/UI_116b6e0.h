@@ -74,7 +74,7 @@ struct UIMenuEntry
 static_assert(sizeof(UIMenuEntry) == 0x10, "UIMenuEntry size");
 
 // Copies out the entry of a menu name; tells whether the name is registered.
-// noinline: own body at 0x116cda0; the image calls it out of line
+// noinline: own body at 0x116cda0; the image calls it out of line. 0x116b9c0 was tried with it only declared and does not match.
 template <> __declspec(noinline) inline bool BSTHashMap<BSFixedString, UIMenuEntry>::GetAt(const BSFixedString& a_key, UIMenuEntry& a_value) const
 {
     return table.GetValue(a_key, a_value);
