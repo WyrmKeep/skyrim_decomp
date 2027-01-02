@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations, CrashLogger PDB names and sibling decompilation code through the included headers; GPL-3.0 CommonLibSSE fork declarations through CombatBehaviorThread.h).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations, CrashLogger PDB names and sibling sources (the Fallout 3, Fallout 4 and New Vegas decompilations and fo4-private) through the included headers; GPL-3.0 CommonLibSSE fork declarations through CombatBehaviorThread.h).
 // Code origin: original reconstruction from the pinned image listing; the bodies under Adapted bodies come through the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations in the included CombatBehaviorThread.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)

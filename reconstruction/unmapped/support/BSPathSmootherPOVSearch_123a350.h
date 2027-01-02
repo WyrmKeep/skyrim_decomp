@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and community declarations; sibling bodies through the merged bscore/BSTArray_3c39c0.h, the sibling momusdigital/f4_decomp and permitted sibling game code among them).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and community declarations; sibling bodies through the merged bscore/BSTArray_3c39c0.h, the sibling momusdigital/f4_decomp and fo4-private among them).
 // Code origin: original reconstruction from the pinned image listing; PathSmootherEnd follows the merged BSPathSmootherPOVSearch_1238b90.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
