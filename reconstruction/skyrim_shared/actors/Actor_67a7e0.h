@@ -2,7 +2,7 @@
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies; the class views follow the merged headers skyrim_shared/world/BGSWaterCollisionManager_5249c0.h and bshavok/bhkCharacterController_675110.h; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE names; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Adapted bodies: the constructors and the destructor of BGSActionData and TESActionData and BGSDefaultObjectManager::GetObject, reconstructed locally; NiRefObject::DecRefCount, from the merged gamebryo/nimain/NiRefObject_786350.h. The origin check reports BGSDefaultObjectManager::GetObject (include/RE/B/BGSDefaultObjectManager.h:1028) as similar to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); those files were not opened while drafting and nothing was adapted from them. The origin check reports CFilter::GetSystemGroup (src/RE/C/CFilter.cpp:26), Actor::GetCharController (src/RE/A/Actor.cpp:380), BGSDefaultObjectManager::GetObject (include/RE/B/BGSDefaultObjectManager.h:476) as similar to powerof3/CommonLibSSE@654e55f (GPL-3.0); those files were not opened while drafting and nothing was adapted from them.
+// Adapted bodies: the constructors and the destructor of BGSActionData and TESActionData and BGSDefaultObjectManager::GetObject, reconstructed locally; NiRefObject::DecRefCount, from the merged gamebryo/nimain/NiRefObject_786350.h; Actor::GetEssential, from the merged skyrim_shared/actors/Character_674000.cpp. The origin check reports BGSDefaultObjectManager::GetObject (include/RE/B/BGSDefaultObjectManager.h:1028) as similar to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); those files were not opened while drafting and nothing was adapted from them. The origin check reports CFilter::GetSystemGroup (src/RE/C/CFilter.cpp:26), Actor::GetCharController (src/RE/A/Actor.cpp:380), BGSDefaultObjectManager::GetObject (include/RE/B/BGSDefaultObjectManager.h:476) as similar to powerof3/CommonLibSSE@654e55f (GPL-3.0); those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d7b020.cpp:972 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -36,7 +36,8 @@
 // g_drowningSound191c430, g_splashSound191c448, g_flag331ec20, g_surfacingTime20a8c30, g_swimFloatHeight20b6e18: GUESS(low)
 // ReferenceLight, ReferenceLight::light, TestBit, IsDown, IsInBleedout, IsForcedToSneak, CanBreathe, SetBoolBit, SetBoolFlag, GetRunningPackage, GetHoursSince, damageForm, fallSpeed, ignoredGroup, ignoresGroup, kObjectCount: GUESS(low)
 // kInWaterBit, kSurfacedBit, kPlayerTeammateBit, kStartBleedoutBit, kUnderwaterBit, kSupportBit, kSwimmingFlagBit, kSwimsBit, kFliesBit, kWalksBit, kAlwaysSneakBit, kUnkFlags6, kSwimMode: GUESS(low)
-// Function674030, Function560f50, kUnkBit14, kEssentialBit, kProtectedBit: GUESS(low)
+// Function674030, Function560f50: GUESS(low)
+// kIsInKillMoveBit, kEssentialBit, kProtectedBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the numbers of the bits that its enum of actor flags has
 // GetEssential: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb); the body is that of the merged skyrim_shared/actors/Character_674000.cpp
 // TESObjectREFR::DamageObject, a_objectHealth, a_arg3: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // Actor::ModActorValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged bsscript/Actor_6c5220.h
@@ -706,7 +707,7 @@ public:
 
     // Bits of boolFlags, by number.
     static constexpr std::uint32_t kStartBleedoutBit = 6;
-    static constexpr std::uint32_t kUnkBit14 = 14;
+    static constexpr std::uint32_t kIsInKillMoveBit = 14;
     static constexpr std::uint32_t kEssentialBit = 18;
     static constexpr std::uint32_t kProtectedBit = 19;
     static constexpr std::uint32_t kUnderwaterBit = 31;
@@ -734,7 +735,7 @@ public:
     bool           SwimsOnly() const;                                                           // callee at 0x673ac0
     bool           Function674030(Actor* a_attacker);                                           // callee at 0x674030
     void           UpdateCombatData();                                                          // callee at 0x675600
-    bool           DamageHealth(float a_damage, Actor* a_attacker, bool a_unk3);                // callee at 0x6797c0
+    bool           DamageHealth(float a_damage, Actor* a_attacker, bool a_unk3);                // compared: 0x6797c0
     bool           IsMovementAnimationDriven() const;                                           // callee at 0x687ac0
     void           Function691b20();                                                            // callee at 0x691b20
     void           UpdateCachedValueData_1405ED420();                                           // callee at 0x692580

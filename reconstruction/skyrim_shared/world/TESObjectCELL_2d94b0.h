@@ -91,7 +91,8 @@
 // BSSimpleList::AddHead: SIBLING(fo4-private@1b765c70, author-permission)
 // BSTArray::AddUnique: GUESS(low)
 // TESObjectCELL::GetMultiBoundNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged TESObjectCELL_2bd4b0.h
-// TESObjectCELL::PerformCellNodeAttach: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling's function has the same steps
+// TESObjectCELL::PerformCellNodeAttach: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling's function has similar steps
+// TESObjectCELL::GetCell3D: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectCELL::AddAnimatedRef: SYMBOLS(tesv-2013-map); a member name of the class there, which fits the counterpart of RemoveAnimatedRef
 // TESObjectREFR::IsDead, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OBJ_LIGH, TESIcon, BGSMessageIcon, TESWeightForm, TESValueForm, BGSEquipType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); their virtual functions are left out

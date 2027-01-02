@@ -12,7 +12,7 @@
         "the camera height read before, inside and after the comparison",
         "the base call as a tail call, a stored result, an early return"
       ],
-      "still_differs": "the size is the same; only the registers of the wanted height and of the water height are swapped. With std::max and a separate variable the registers are right, but the maximum becomes a branch",
+      "still_differs": "the size is the same; only the wanted height and the water height trade places. With std::max and a separate variable they are in the right places, but the maximum becomes a branch",
       "suspected_cause": "where the maximum is taken relative to the copy of the water height; fast floating point is needed for the maximum",
       "model": "claude-opus-5-6",
       "harness": "sr.cmd",
