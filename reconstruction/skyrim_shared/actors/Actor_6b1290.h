@@ -8,7 +8,8 @@
 
 #include "Actor_6b1ab0.h"
 
-// Guess: one listener that hears the animation events of every actor.
+// The actor mediator, which hears the animation events of every actor; here only as the listener that it is.
+// bsscript/Actor_6b6cb0.h declares it with its class ActorMediator, but that header's view of Actor clashes with the one used here.
 extern BSTEventSink<BSAnimationGraphEvent>* g_actorAnimationEventSink;  // data at 0x3230a38
 
 // Removes the listeners that an actor has added to an animation graph.

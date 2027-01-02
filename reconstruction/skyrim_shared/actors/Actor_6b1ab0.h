@@ -125,7 +125,7 @@ public:
     void SetAnimationAngleMod(const NiPoint3& a_angles);  // callee at 0x7024f0
     void SetAnimationAngleModZ(float a_angle);            // callee at 0x702430
     void SetAnimationAngleModX(float a_angle);            // callee at 0x702470
-    void OnAnimationGraphsRemoved();                      // callee at 0x721a90; guess: named after when Actor calls it, what it resets is not known here
+    void OnAnimationGraphsRemoved();                      // callee at 0x721a90; guess: named after when Actor calls it; it forgets the animation data of the process
 
     std::uint64_t unk000[38];    // 000
     std::uint32_t unk130;        // 130
