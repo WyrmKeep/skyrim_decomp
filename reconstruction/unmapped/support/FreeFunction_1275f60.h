@@ -30,7 +30,7 @@ using KeyedTextArray1275f60 = BSTArray<KeyedText1275f60, BSTArrayHeapAllocator>;
 static_assert(sizeof(KeyedTextArray1275f60) == 0x18, "KeyedTextArray1275f60 size");
 
 // An object with two arrays of keyed texts. Declared again because the merged KeyedTextLists1275e80 has them as plain storage,
-// which cannot remove an item.
+// which cannot remove an item. guess: it is the merged BSPlatform::BSUserContentCollection1275170, which has arrays of pairs at these places.
 class KeyedTextLists1275f60
 {
 public:

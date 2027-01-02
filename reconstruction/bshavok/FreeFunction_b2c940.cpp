@@ -21,7 +21,7 @@ void WriteBehaviors_b2c940(hkbBehaviorGraph* a_graph, void* a_context, const cha
         a_written->insert(a_name, a_graph);
 
         hkArray<hkbBehaviorReferenceGenerator*> references;
-        FindNodes_aefb90(&g_registry_325cbc0, a_graph->rootGenerator, nullptr, kFindFlags, &references);
+        FindNodes_aefb90(&g_referenceGeneratorClass, a_graph->rootGenerator, nullptr, kFindFlags, &references);
         for (int i = 0; i < references._size; ++i) {
             hkbBehaviorReferenceGenerator* reference = references[i];
             WriteBehaviors_b2c940(reference->behavior, a_context, GetText(reference->behaviorName), a_writer, a_written);

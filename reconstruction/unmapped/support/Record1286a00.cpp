@@ -8,9 +8,9 @@
 #include "Record1286a00.h"
 
 // Takes over the number and copies both texts.
-Record1286a00::Record1286a00(const Source1286a00& a_source) :
-    unk00(a_source.unk000),
-    first(a_source.first.data()),
-    second(a_source.second.data())
+Record1286a00::Record1286a00(const RangeItem1264fd0& a_source) :
+    unk00(a_source.unk00),
+    first(a_source.text08.data()),
+    second(a_source.textF0.data())
 {
 }

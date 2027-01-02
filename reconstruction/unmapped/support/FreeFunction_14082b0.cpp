@@ -8,7 +8,7 @@
 #include "FreeFunction_14082b0.h"
 
 // Writes the bytes of a_node out as a JSON text: their base64 form, without line breaks.
-JsonContent14082b0 WriteBytes14082b0(const BytesNode14082b0& a_node)
+JsonWriter1300540 WriteBytes14082b0(const BytesNode14082b0& a_node)
 {
     EncodedText14082b0        encoded;
     const std::size_t         size = a_node.bytes.count;
@@ -16,7 +16,7 @@ JsonContent14082b0 WriteBytes14082b0(const BytesNode14082b0& a_node)
     encoded.Resize(Function13da690(size));
     EncodeBase64_13da400(data, encoded.Data(), size, 0);
 
-    JsonContent14082b0 content;
-    content.SetValue(encoded.Data());
+    JsonWriter1300540 content;
+    content.text.SetValue(encoded.Data());
     return content;
 }

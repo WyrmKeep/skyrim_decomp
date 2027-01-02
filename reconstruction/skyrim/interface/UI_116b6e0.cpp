@@ -28,6 +28,7 @@ void UI::Function116b6e0(const BSFixedString& a_menuName, bool a_flag)
 }
 
 // Lets go of the open instance of a menu and stores the entry without it, so that the menu stays registered.
+// NOTE: original does not look whether the name is registered; an unknown one gets an entry without a menu and without a function.
 // Function116f0e0 hands the instance to its FxDelegate first, presumably to unregister it there.
 void UI::Function116b9c0(const BSFixedString& a_menuName)
 {

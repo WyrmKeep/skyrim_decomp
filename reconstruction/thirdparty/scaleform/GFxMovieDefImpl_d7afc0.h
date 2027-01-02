@@ -126,7 +126,7 @@ public:
         // volatile: 0xd7dcb0 reads the state twice in a row without the lock, as the merged GFxMovieBindProcess_d7c1b0.h says
         volatile std::uint32_t  taskState;          // D8
         GPtr<GFxLoadUpdateSync> updateSync;         // E0
-        // volatile: 0xd7dcb0 adds one to the frame in a register, stores it and loads it again at once for the next test. guess: other threads read it meanwhile
+        // volatile: 0xd7dcb0 reads the frame back right after it has stored it, and holds no lock there. guess: other threads read it meanwhile
         volatile std::uint32_t  loadingFrame;       // E8
         std::uint32_t           bytesLoaded;        // EC
         bool                    hasError;           // F0

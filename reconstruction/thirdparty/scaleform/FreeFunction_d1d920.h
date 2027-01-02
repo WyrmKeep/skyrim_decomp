@@ -12,6 +12,7 @@
 
 #include "../../unmapped/support/FreeFunction_d13360.h"
 
-// Adds the functions of a table to an object as members. GASPrototypeBase.h declares the same function with a MemberFlags argument;
+// Adds the functions of a table to an object as members. GASPrototypeBase.h declares the same function as AddConstMembersd1d920, with a
+// MemberFlags argument;
 // the flags arrive as a plain byte here, as in GASCFunctionObject.h.
 void AddConstMembers(GASObjectInterface* a_object, GASStringContext* a_context, const NameFunction* a_functions, std::uint8_t a_flags);  // compared: 0xd1d920

@@ -6,11 +6,11 @@
 // transitionGenerator, blendInDuration, blendOutDuration, syncToGeneratorStartTime, fromGenerator, toGenerator, timeInTransition, duration, effectiveBlendInDuration, effectiveBlendOutDuration, toGeneratorState, echoTransitionGenerator, echoToGenerator, justActivated, updateActiveNodes, stage: OBSERVED; names and offsets from the image's reflection data
 // hkbProjectData: EXE_RTTI STANDIN
 // defaultEventMode: OBSERVED; name and offset from the image's reflection data
-// hkbContext, hkbCharacter, hkbBehaviorGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared again because the character that hkbContext_acaf10.h brings has no projectData
+// hkbContext, hkbCharacter, hkbBehaviorGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared again because the character that hkbContext_acaf10.h brings has no projectData, and hkbGenerator_bb1150.h, which has it, brings another hkReferencedObject
 // character, behaviorGraph, projectData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsNodeActive, updateActive: GUESS(low); as in bshavok/hkbContext_acaf10.h and bshavok/hkbBehaviorGraph_acaf10.h
 // Functionb1d080, Functionb29ef0, a_graph, a_blendIn, a_blendOut: GUESS(low); as in bshavok/hkbGeneratorTransitionEffect_b1cdd0.h
-// hkEnum_b1c8a0, Stage, kStageBefore, kStageBlendingIn, kStageAfter, kStateInactive, FindStage, UpdateStage, Max, unk00, unk10, storage: GUESS(low)
+// hkEnum_b1c8a0, Stage, kStageBlendingIn, kStagePlaying, kStageBlendingOut, kStateInactive, FindStage, UpdateStage, Max, unk00, unk10, storage: GUESS(low)
 // Enum, Storage, T, a_value, a_node, a_context, a_timestep, a_first, a_second, blendIn, blendOut, found: GUESS(low)
 // hkbTransitionEffect_b1cae0, hkReferencedObject, hkBool: from bshavok/hkbGeneratorTransitionEffect_b1cae0.h and the headers it includes, labelled there
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/font.cpp:2686 resembles Max (found by the origin check after drafting; nothing was adapted from it; CC0-1.0)
@@ -23,7 +23,8 @@
 
 #include "hkbGeneratorTransitionEffect_b1cae0.h"
 
-// An enumeration kept in a smaller integer.
+// An enumeration kept in a smaller integer. Declared again because hkEnum_b03a80 of the included hkbModifierGenerator_b03a80.h and the
+// merged hkEnum classes cannot give their value back as the enumerator.
 template <class Enum, class Storage>
 class hkEnum_b1c8a0
 {
@@ -95,9 +96,9 @@ public:
     // How far the transition has come; the meanings are guesses from the times that the stages are found from.
     enum Stage : std::int8_t
     {
-        kStageBefore = 0,
-        kStageBlendingIn = 1,
-        kStageAfter = 2
+        kStageBlendingIn = 0,
+        kStagePlaying = 1,
+        kStageBlendingOut = 2
     };
 
     static constexpr std::int8_t kStateInactive = 0;
@@ -115,11 +116,11 @@ public:
         Functionb29ef0(blendIn, blendOut);
         hkEnum_b1c8a0<Stage, std::int8_t> found;
         if (timeInTransition < blendIn) {
-            found = kStageBefore;
-        } else if (blendOut > duration - timeInTransition) {
-            found = kStageAfter;
-        } else {
             found = kStageBlendingIn;
+        } else if (blendOut > duration - timeInTransition) {
+            found = kStageBlendingOut;
+        } else {
+            found = kStagePlaying;
         }
         return found;
     }
@@ -130,9 +131,9 @@ public:
     {
         if (duration == 0.0f) {
             if (effectiveBlendInDuration == 0.0f) {
-                stage = kStageBlendingIn;
+                stage = kStagePlaying;
             } else {
-                stage = kStageBefore;
+                stage = kStageBlendingIn;
             }
         } else {
             stage = Max(stage, FindStage());

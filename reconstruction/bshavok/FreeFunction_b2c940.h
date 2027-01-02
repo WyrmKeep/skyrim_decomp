@@ -9,7 +9,8 @@
 // Iterator, IteratorTag, find, isValid: GUESS(low); as in the merged hkTrackerTypeTreeCache_abe3e0.h
 // contains, isPresent, a_result, a_iterator, a_key, a_value: GUESS(low)
 // BehaviorWriter_b2c940, Slot00, Slot01, Slot02, Write, a_class: GUESS(low); the slot and its arguments are from the listing
-// FindNodes_aefb90, g_registry_325cbc0, a_registry, a_root, a_node, a_flags, a_out: GUESS(low); as in the merged FreeFunction_b2c7a0.h, whose array type differs
+// FindNodes_aefb90, a_root, a_node, a_flags, a_out: GUESS(low); as in the merged FreeFunction_b2c7a0.h, whose array type differs
+// g_referenceGeneratorClass: GUESS(low); the merged FreeFunction_b2c7a0.h calls it g_registry_325cbc0
 // WriteBehaviors_b2c940, kFindFlags, a_graph, a_context, a_name, a_writer, a_written, references, reference, i: GUESS(low)
 // Adapted bodies: hkStringMap::insert, from bshavok/hkbCompiledExpressionSet_b00f90.h
 #pragma once
@@ -59,10 +60,11 @@ public:
     virtual void Write(hkbBehaviorGraph* a_graph, void* a_context, const char* a_name, const hkClass& a_class);  // 03
 };
 
-extern std::uint8_t g_registry_325cbc0;  // data at 0x325cbc0
+// guess: the description of hkbBehaviorReferenceGenerator; the merged leaves/ClassDescriptorInitializers2.cpp sets it up with the size of that class.
+extern const hkClass g_referenceGeneratorClass;  // data at 0x325cbc0
 
-// Collects the nodes below a root that the registry entry stands for.
-void FindNodes_aefb90(const void* a_registry, void* a_root, void* a_node, std::uint32_t a_flags, void* a_out);  // callee at 0xaefb90
+// Collects the nodes of a class below a root.
+void FindNodes_aefb90(const void* a_class, void* a_root, void* a_node, std::uint32_t a_flags, void* a_out);  // callee at 0xaefb90
 
 void WriteBehaviors_b2c940(hkbBehaviorGraph* a_graph, void* a_context, const char* a_name, BehaviorWriter_b2c940* a_writer,
     hkStringMap* a_written);  // compared: 0xb2c940
