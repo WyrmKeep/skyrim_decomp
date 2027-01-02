@@ -1,26 +1,24 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the Fallout 4 sibling decompilation).
 // Code origin: adapted
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BGSStandardSoundDef::DoResolve, AppendRequest (append there), BSAudioMonitor::Request::Request, BSAudioMonitor::clamp, all from src/f4staging/f4blk_1404c0000_2_f2.cpp of the Fallout 4 sibling
+// Adapted bodies: BGSStandardSoundDef::DoResolve, AppendRequest (append there), BSAudioMonitor::Request::Request, BSAudioMonitor::clamp, FileID::fileID and FileID::setFileID, all from src/f4staging/f4blk_1404c0000_2_f2.cpp of the Fallout 4 sibling
 // From the pinned image instead: the order of the request's members, and its level as a 16-bit number (a float there)
 // AppendRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the member append there
 // Partial views of the descriptor, its bases and its resolution: the merged skyrim_shared/audio/BGSStandardSoundDef_32bcc0.h and bsaudio/BSAudioManager_ccd400.h declare the same classes without these members and with their own array classes.
 // BSISoundDescriptor, BSIPlaybackCharacteristics, BGSSoundDescriptor, BGSStandardSoundDef, BGSSoundCategory, BGSSoundOutput, BSISoundOutputModel, BSISoundCategory, SoundPlaybackCharacteristics: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // category, soundFiles, soundCharacteristics, conditions, outputModel, lengthCharacteristics, unk54: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSStandardSoundDef::DoResolve, Resolution, BSResource::ID, uiSourceID, uiAlternateID, uiFlags, pPlayback, pOutput, pCategory, MonitorsA, BSAudioMonitor, Request, clamp: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSStandardSoundDef::DoResolve, Resolution, BSResource::ID, FileID, ID::setFileID, ID::fileID, uiSourceID, uiAlternateID, uiFlags, pPlayback, pOutput, pCategory, MonitorsA, BSAudioMonitor, Request, clamp: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSAudioMonitors, QSmallRumbleMonitor, QBigRumbleMonitor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// uiDir, gain: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// uiFile, uiExt, uiDir, gain: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESCondition::IsTrue: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCharacter, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // flags, type, id, level, a_id, a_level, a_gain, a_array, a_request, a_resolution, g_player3230778: GUESS(low)
-// BSResource::FileID: from bssystem/FileID.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSTArray_3c39c0.h"
-#include "bssystem/FileID.h"
 #include "skyrim_shared/forms/TESForm_3f2180.h"
 #include "unmapped/support/FreeFunction_1b53a0.h"
 
@@ -48,6 +46,22 @@ namespace BGSAudioMonitors
 
 namespace BSResource
 {
+    struct FileID
+    {
+        // The name and extension hashes as one number.
+        std::uint64_t fileID() const { return uiFile | (static_cast<std::uint64_t>(uiExt) << 32); }
+
+        // Takes both hashes from one number.
+        void setFileID(std::uint64_t a_id)
+        {
+            uiFile = static_cast<std::uint32_t>(a_id);
+            uiExt = static_cast<std::uint32_t>(a_id >> 32);
+        }
+
+        std::uint32_t uiFile;  // 00
+        std::uint32_t uiExt;   // 04
+    };
+
     struct ID : FileID
     {
         std::uint32_t uiDir;  // 08
