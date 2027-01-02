@@ -3,7 +3,7 @@
 <!-- tags: wall/register-schedule, construct/destructor, sibling/fo4 -->
 
 - Function: 0x8235b0 CombatEquipment::Clear
-- Label: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+- Label: GUESS(low)
 - Outcome: fixed
 - Cause: register-allocation
 - Best score: 149/149
@@ -20,8 +20,8 @@ The draft saved its registers one stack slot lower, and it did not keep the zero
 
 ## Spelling that fixed it
 
-Write the function as a member that calls an inline `BSTArray::Clear`, as the sibling does, and let the smart pointers of the items
-release them in their own destructor.
+Write the function as a member that calls an inline `BSTArray::Clear`, and let the smart pointers of the items release them in
+their own destructor. The form of the array member follows an array clear of the Fallout 4 sibling for another element type.
 
 ```cpp
 items.Clear();

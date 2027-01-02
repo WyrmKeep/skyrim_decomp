@@ -1,6 +1,6 @@
 // Source exposure: mixed (the Fallout 4 sibling decompilation; community headers; merged units; CrashLogger PDB names; the pinned image listing).
-// Code origin: adapted from momusdigital/f4_decomp@ac7151ed (CC0-1.0), checked against the pinned image
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141030000_a_o2.cpp:981
+// Code origin: original reconstruction from the pinned image listing; only the array member that it calls is adapted from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141030000_a_o2.cpp:981 (an array clear for another element type)
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x8235b0 CombatEquipment::Clear

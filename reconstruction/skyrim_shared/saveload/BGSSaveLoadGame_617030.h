@@ -5,7 +5,8 @@
 // BGSSaveLoadGame::ClearChanges: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSaveLoadGame::Function615af0, ::flags340, a_arg: GUESS(low)
 // BGSSaveLoadGame::Function617f20, a_formID: GUESS(low); as in BGSSaveLoadGame_617f20.h
-// BGSSaveLoadGame::GetChange, a_form, a_changes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSSaveLoadGame::GetChange: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_form, a_changes: GUESS(low)
 // gBGSSaveLoadGame: GUESS(low); as in the merged TESPackage_496dd0.h
 #pragma once
 
