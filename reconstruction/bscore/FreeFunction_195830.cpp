@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x195830 QueueHead
 // Adapted bodies: QueuedCharacter::QueueHead
-#include "ModelLoader_195830.h"
+#include "FreeFunction_195830.h"
 
 // Starts loading the head of a reference as part of the parent load and hands the new load to the caller.
 void QueueHead(ModelLoader* /*a_loader*/, const BSPointerHandle<TESObjectREFR>& a_handle, BSTSmartPointer<QueuedHead>& a_head, std::uint32_t a_priority, QueuedFile* a_parent)
