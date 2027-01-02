@@ -25,12 +25,12 @@ inline void StageToClip(const GFxSprite* a_sprite, GPointF* a_point)
 void GASMovieClipProto::globalToLocal(const GASFnCall& a_call)
 {
     a_call.result->SetUndefined();
-    GFxSprite* sprite = GFxSprite::GetTarget(a_call);
+    GFxSprite* sprite = GFxSprite::GetTarget_d606c0(a_call);
     if (!sprite || a_call.argCount < 1) {
         return;
     }
     GASStringContext* context = &a_call.env->stringContext;
-    GASObjectInterface* pointObject = a_call.Arg(0).ToObjectInterface(a_call.env);
+    GASObjectInterface* pointObject = a_call.Arg(0).ToObjectInterface_d0e5f0(a_call.env);
     if (!pointObject) {
         return;
     }
@@ -43,7 +43,7 @@ void GASMovieClipProto::globalToLocal(const GASFnCall& a_call)
         return;
     }
 
-    const GPointF pixelPoint(static_cast<float>(x.ToNumber(a_call.env)), static_cast<float>(y.ToNumber(a_call.env)));
+    const GPointF pixelPoint(static_cast<float>(x.ToNumber_d0e090(a_call.env)), static_cast<float>(y.ToNumber_d0e090(a_call.env)));
     GPointF twipPoint(pixelPoint.x * GASMovieClipProto::kTwipsPerPixel, pixelPoint.y * GASMovieClipProto::kTwipsPerPixel);
     StageToClip(sprite, &twipPoint);
 
