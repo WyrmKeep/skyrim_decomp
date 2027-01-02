@@ -13,7 +13,7 @@
 // TESCondition::IsTrue: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCharacter, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // flags, type, id, level, a_id, a_level, a_gain, a_array, a_request, a_resolution, g_player3230778: GUESS(low)
-// TESFile, InitSound, LoadSound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); LoadSound gives a truth value there, the image sets none
+// TESFile, InitSound, LoadSound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); InitSound and LoadSound are declared in BGSSoundDescriptor there, and LoadSound gives a truth value, which the image does not set
 // IsAudibleAt, a_distance: GUESS(low); after what the merged BGSStandardSoundDef_32c2d0.cpp does in this slot
 // BSResource::ID::ID: CRASHLOGGER_PDB(59818@2026.10.24)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_1_f4_mbstarray.cpp:26 (TESCondition::operator new), :45 (BSResource::ID::operator=)

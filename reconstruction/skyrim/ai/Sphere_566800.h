@@ -35,6 +35,7 @@ inline NiPoint3 CalculateSupport(const Sphere& a_sphere, const NiPoint3& a_direc
 }
 
 // Support point of the difference of two shapes: the second one is asked for its farthest point in the opposite direction.
+// Sphere_56ba40.h has this template too and names both points, which compiles to other code; the merged functions need both forms.
 template <class Shape1, class Shape2>
 NiPoint3 CalculateSupport(const Shape1& a_shape1, const Shape2& a_shape2, const NiPoint3& a_direction)
 {

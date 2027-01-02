@@ -17,7 +17,7 @@ void BGSStandardSoundDef::LoadSound(TESFile* a_mod)
         case kANAM: {
             char fileName[kMaxPathLength];
             if (a_mod->ReadData(fileName, sizeof(fileName))) {
-                const BSResource::PreparedName path(fileName, g_soundFolder);
+                const BSResource::PreparedName path(fileName, g_soundFolder1806250);
                 AppendSoundFile(soundFiles, BSResource::ID(path.pName));
             }
             break;

@@ -2,9 +2,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; the declarations of Thread::Start and Thread_Win32StartFn follow momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // Thread: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again because the merged Thread_e14ce0.h does not declare this function
-// Thread::Start, Thread_Win32StartFn, a_initialState, a_thread, a_delay: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Thread::Start, Thread_Win32StartFn: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_initialState, a_thread, a_delay: GUESS(low)
 // Thread::Functione14480, unk10, flags, unk44, exitCode, Wait, AddToRunningThreads, RemoveFromRunningThreads, kInfiniteDelay: GUESS(low)
-// suspendCount, stackSize, priority, handle: GUESS(low); named after the members that unmapped/support/Thread_e144a0.h has at these offsets
+// suspendCount, stackSize, priority, handle: GUESS(low); after the members that unmapped/support/Thread_e144a0.h has at these offsets; stackSize is stack there
 // ThreadState, kNotRunning, kRunning, kSuspended, kStarted, kStartSuspended: GUESS(low)
 // GRefCountImpl: from GRefCountImpl.h, labelled there; GAtomicInt: from GFxSpriteDef_d5a700.h, labelled there
 #pragma once
@@ -27,6 +28,7 @@ enum ThreadState : std::int32_t
 };
 
 // A system thread that can be started, suspended and waited for.
+// Partial view: its own virtual functions are not declared in their slots, so Start stands here as an ordinary member.
 class Thread : public GRefCountImpl
 {
 public:

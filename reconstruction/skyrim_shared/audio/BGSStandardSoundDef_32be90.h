@@ -6,9 +6,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c97610.cpp:79 (BSResource::PreparedName::PreparedName)
 // BGSStandardSoundDef: EXE_RTTI
 // BGSStandardSoundDef::LoadSound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included BGSStandardSoundDef_32c330.h; Load in the sibling
-// BSResource::PrepareName, PreparedName, cBuffer, pName: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// PreparedName, cBuffer, pName: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSResource::PreparePath, g_soundFolder1806250: GUESS(low); the names that the merged skyrim_shared/refs/TESObjectREFR_2f6700.h gives them; PrepareName in the sibling
 // kLoop, kEnvelopeFast, kEnvelopeSlow: CRASHLOGGER_PDB(59818@2026.10.24); there as values of the second byte
-// SoundChunk, kCTDA, kANAM, kGNAM, kSNAM, kFNAM, kLNAM, kBNAM, kONAM, LengthFlag, kOldLoop, kOldEnvelopeFast, kOldEnvelopeSlow, kMaxPathLength, g_soundFolder, MoveFlag, AppendSoundFile: GUESS(low)
+// SoundChunk, kCTDA, kANAM, kGNAM, kSNAM, kFNAM, kLNAM, kBNAM, kONAM, LengthFlag, kOldLoop, kOldEnvelopeFast, kOldEnvelopeSlow, kMaxPathLength, MoveFlag, AppendSoundFile: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -23,18 +24,18 @@
 constexpr std::size_t kMaxPathLength = 260;
 
 // The folder that holds all sound files.
-extern const char g_soundFolder[];  // data at 0x1806250
+extern const char g_soundFolder1806250[];  // data at 0x1806250
 
 namespace BSResource
 {
     // Writes a path into a buffer, with the folder in front when it is missing, and returns the result.
-    const char* PrepareName(char* a_out, std::uint32_t a_outSize, const char* a_path, const char* a_folder);  // callee at 0xecdeb0
+    const char* PreparePath(char* a_buffer, std::uint32_t a_size, const char* a_path, const char* a_folder);  // callee at 0xecdeb0
 
     // A file path that starts with the folder of its kind.
     struct PreparedName
     {
         // Builds the full path and keeps where it starts.
-        PreparedName(const char* a_path, const char* a_folder) { pName = PrepareName(cBuffer, sizeof(cBuffer), a_path, a_folder); }
+        PreparedName(const char* a_path, const char* a_folder) { pName = PreparePath(cBuffer, sizeof(cBuffer), a_path, a_folder); }
 
         char        cBuffer[kMaxPathLength];  // 000
         const char* pName;                    // 108
