@@ -129,8 +129,8 @@ public:
     }
     ~TargetLocationsPointer_8875c0()
     {
-        // The count is shared by threads. The pointer drops it itself, as the one of the other combat paths does (CombatPathRequestGeneric_89c800.h,
-        // CombatPathBuilderT_8871a0.h).
+        // The pointer drops its count itself, as the one of the other combat paths does (CombatPathRequestGeneric_89c800.h, CombatPathBuilderT_8871a0.h).
+        // The count is shared between threads; the last holder frees the object.
         if (ptr && _InterlockedDecrement(reinterpret_cast<volatile long*>(&ptr->_refCount)) == 0) {
             ptr->DeleteThis();
         }
