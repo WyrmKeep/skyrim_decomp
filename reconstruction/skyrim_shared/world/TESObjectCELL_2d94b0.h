@@ -89,7 +89,10 @@
 // TESObjectREFR::Function17fcd0, TESObjectCELL::Function2cb090: GUESS(low); placeholder names
 // NiTMapBase::GetAt: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name only
 // BSSimpleList::AddHead: SIBLING(fo4-private@1b765c70, author-permission)
-// BSTArray::AddUnique, TESObjectCELL::GetMultiBoundNode, TESObjectCELL::AddAnimatedRef, TESObjectCELL::AttachReference3D: GUESS(low)
+// BSTArray::AddUnique: GUESS(low)
+// TESObjectCELL::GetMultiBoundNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged TESObjectCELL_2bd4b0.h
+// TESObjectCELL::PerformCellNodeAttach: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling's function has the same steps
+// TESObjectCELL::AddAnimatedRef: SYMBOLS(tesv-2013-map); a member name of the class there, which fits the counterpart of RemoveAnimatedRef
 // TESObjectREFR::IsDead, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OBJ_LIGH, TESIcon, BGSMessageIcon, TESWeightForm, TESValueForm, BGSEquipType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); their virtual functions are left out
 #pragma once
@@ -169,8 +172,6 @@ constexpr FormType kRegionForm = static_cast<FormType>(0x3A);
 template <class T>
 struct BSSimpleList
 {
-    // An empty list.
-    BSSimpleList() : item(), next(nullptr) {}
     // A node that holds one item and ends the list.
     explicit BSSimpleList(const T& a_item) : item(a_item), next(nullptr) {}
     ~BSSimpleList() { RemoveAll(nullptr, nullptr); }
@@ -1074,7 +1075,7 @@ public:
     // Keeps account of a reference whose 3D moves.
     void AddAnimatedRef(ObjectRefHandle a_ref);  // compared: 0x2d9100
     // Puts the 3D of a reference below a node of the cell, or below the nodes of its multibounds, and hands it to the renderer.
-    void AttachReference3D(TESObjectREFR* a_ref, NiNode* a_parent);  // compared: 0x2d8740
+    void PerformCellNodeAttach(TESObjectREFR* a_ref, NiNode* a_parent);  // compared: 0x2d8740
     // Puts an object below the nodes of the multibound references that it lies in.
     void AttachObjectToMultibounds(TESObjectREFR* a_ref, bool a_forceRoomTest, bool a_multipleRoomTest);  // callee at 0x2ca230
 

@@ -36,9 +36,11 @@
 // g_drowningSound191c430, g_splashSound191c448, g_flag331ec20, g_surfacingTime20a8c30, g_swimFloatHeight20b6e18: GUESS(low)
 // ReferenceLight, ReferenceLight::light, TestBit, IsDown, IsInBleedout, IsForcedToSneak, CanBreathe, SetBoolBit, SetBoolFlag, GetRunningPackage, GetHoursSince, damageForm, fallSpeed, ignoredGroup, ignoresGroup, kObjectCount: GUESS(low)
 // kInWaterBit, kSurfacedBit, kPlayerTeammateBit, kStartBleedoutBit, kUnderwaterBit, kSupportBit, kSwimmingFlagBit, kSwimsBit, kFliesBit, kWalksBit, kAlwaysSneakBit, kUnkFlags6, kSwimMode: GUESS(low)
-// Function674030, Function2e09d0, Function560f50, kUnkBit14, kEssentialBit, kProtectedBit: GUESS(low)
-// GetEssential: GUESS(low); the name and body of the merged skyrim_shared/actors/Character_674000.cpp
-// Actor::ModActorValue, ACTOR_VALUE_MODIFIER, kDamage, kAlive, PlayerCharacter::difficulty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function674030, Function560f50, kUnkBit14, kEssentialBit, kProtectedBit: GUESS(low)
+// GetEssential: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb); the body is that of the merged skyrim_shared/actors/Character_674000.cpp
+// TESObjectREFR::DamageObject, a_objectHealth, a_arg3: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// Actor::ModActorValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged bsscript/Actor_6c5220.h
+// ACTOR_VALUE_MODIFIER, kDamage, kAlive, PlayerCharacter::difficulty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SlotNN, unkNN, FunctionNN, ActorHandle, ActorPtr, the parameters: GUESS(low)
 #pragma once
 
@@ -519,7 +521,9 @@ class TESObjectREFR :
 {
 public:
     virtual void Slot3B(); virtual void Slot3C(); virtual void Slot3D(); virtual void Slot3E(); virtual void Slot3F();
-    virtual void Slot40(); virtual void Slot41(); virtual void Slot42(); virtual void Slot43(); virtual void Slot44();
+    virtual void Slot40(); virtual void Slot41();
+    virtual void DamageObject(float a_objectHealth, bool a_arg3);  // 42, callee at 0x2e09d0
+    virtual void Slot43(); virtual void Slot44();
     virtual void Slot45(); virtual void Slot46(); virtual void Slot47(); virtual void Slot48(); virtual void Slot49();
     virtual void Slot4A(); virtual void Slot4B(); virtual void Slot4C(); virtual void Slot4D(); virtual void Slot4E();
     virtual void Slot4F(); virtual void Slot50(); virtual void Slot51(); virtual void Slot52(); virtual void Slot53();
@@ -548,7 +552,6 @@ public:
 
     void              Function1e5f50(bool a_set);                                   // callee at 0x1e5f50, sets or clears form flag 16
     InventoryChanges* MakeInventoryChanges();                                       // callee at 0x22b2e0
-    void              Function2e09d0(float a_amount, bool a_force);                 // callee at 0x2e09d0, damages the placed object itself
     ReferenceLight*   Function2e7560();                                             // callee at 0x2e7560
     void              Function2ef9e0(TESBoundObject* a_object, bool a_leftHand);    // callee at 0x2ef9e0, guess: shows a held object again
     void              Function2efc00(bool a_leftHand);                              // callee at 0x2efc00
