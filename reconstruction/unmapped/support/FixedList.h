@@ -2,7 +2,6 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // FixedList, room: GUESS(low) STANDIN; probably the class that the image's type information calls bnet::impl::FixedVector
-// Add, a_item: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -22,9 +21,6 @@ struct FixedList : public Buffer
     // Copies the elements. The copy for lists of platforms is at 0x126be60, where the merged FreeFunction_126be60.h has it as
     // the constructor of an unnamed class.
     FixedList(const FixedList& a_other);
-
-    // Appends a copy of a_item. For lists of four numbers the image has it at 0x12b9310, which is compiled as InlineVector127af60::Add.
-    void Add(const T& a_item);
 
     T room[Room];  // 20
 };
