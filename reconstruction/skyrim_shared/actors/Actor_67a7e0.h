@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations; CrashLogger PDB names; merged units of this project; Fallout 4 and New Vegas sibling declarations for names; F3 and F4 sibling resemblances noted by origin check).
+// Source exposure: mixed (the pinned image listing; sibling symbol files; the image's run-time type information; community declarations; CrashLogger PDB names; merged units of this project; Fallout 4 and New Vegas sibling declarations for names; F3 and F4 sibling resemblances noted by origin check).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies; the class views follow the merged headers skyrim_shared/world/BGSWaterCollisionManager_5249c0.h and bshavok/bhkCharacterController_675110.h; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE names; full text: licenses/CommonLibSSE-GPL-3.0.txt)
