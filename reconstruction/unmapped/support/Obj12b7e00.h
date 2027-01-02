@@ -25,7 +25,7 @@ struct Request12b8530
 };
 
 std::uint64_t Callee15a6ede();  // callee at 0x15a6ede, declared only
-void Callee12b8530(Obj12b7e00*);  // callee at 0x12b8530, declared only
+void Callee12b8530(Obj12b7e00*);  // callee at 0x12b8530, compiled in unmapped/support/FreeFunction_12b8530.cpp
 
 // A partial view of the class that owns the function.
 class Obj12b7e00

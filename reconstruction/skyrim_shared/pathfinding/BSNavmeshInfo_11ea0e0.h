@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations, CrashLogger PDB names and run-time type information names; sibling symbol map names; sibling names and sibling bodies of momusdigital/f4_decomp, through merged headers among them bscore/BSTArray_3c39c0.h; the pinned image listing).
+// Source exposure: mixed (community declarations, CrashLogger PDB names and run-time type information names; sibling symbol map names; sibling names and sibling bodies of momusdigital/f4_decomp, and names of fo4-private, through merged headers among them bscore/BSTArray_3c39c0.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the member names follow the merged NavMeshInfo4c28c0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTSmartPointer's members and BSTSmartPointerIntrusiveRefCount's, as in the merged Pathing_11bf0c0.h (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h, MIT); BSTArray::DestructItems and Clear, which the unit runs through the merged bscore/BSTArray_3c39c0.h.

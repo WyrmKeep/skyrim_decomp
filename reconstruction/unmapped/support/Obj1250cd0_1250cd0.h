@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj1250cd0, ArrayStorage1250cd0, ArraySize1250cd0, Array1250cd0, items, storage, size, field18, field1C, field20, field24, field28, field2C, unk00: GUESS(low)
+// Obj1250cd0, ArrayStorage1250cd0, ArraySize1250cd0, Array1250cd0, items, storage, size, field18, field1C, field20, field24, field28, field2C, unk00, Function1250ec0, a_goal, a_current, a_time: GUESS(low)
 #pragma once
 
 #include <cstddef>
