@@ -3,14 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkConvexTranslateShape, bhkConvexShape, bhkSphereRepShape: EXE_RTTI
 // bhkConvexTranslateShape, bhkConvexShape, bhkSphereRepShape: STANDIN EXE_RTTI; only the slots the save function uses
-// bhkConvexTranslateShape::SaveBinary, bhkConvexShape::SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names without their old-build address suffixes
+// bhkConvexTranslateShape::SaveBinary, bhkConvexShape::SaveBinary, bhkShape::SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names without their old-build address suffixes
 // bhkConvexShape::Unk_2F, bhkConvexTranslateShape::Unk_2F: GUESS(low); spelled as CommonLibSSE-NG spells this slot of bhkSerializable
 // hkpShape, hkpShape::userData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpConvexTranslateShape, hkpConvexTranslateShape::childShape, hkpConvexTranslateShape::unk18, GetChildShape: STANDIN GUESS(low); the Havok shape behind the wrapper, which holds a child shape
 // bhkConvexShapeCinfo, bhkConvexTranslateShapeCinfo: STANDIN GUESS(low); the settings records the merged bhkRigidBody.h calls Cinfo
 // bhkConvexShapeCinfo::radius, bhkConvexTranslateShapeCinfo::childShape, bhkConvexTranslateShapeCinfo::translation: GUESS(low)
 // bhkShape: EXE_RTTI
-// bhkShape, bhkShape::SaveBinary, bhkShape::Unk_2F, bhkShape::materialID, bhkShape::filterInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// bhkShape, bhkShape::Unk_2F, bhkShape::materialID, bhkShape::filterInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkShapeCinfo, bhkShapeCinfo::materialID: STANDIN GUESS(low); the base of the shapes' settings records
 // bhkSerializable, bhkCinfo, NiStream, SwapEndian, a_stream: from bshavok/bhkBinaryAction_10ed890.h, labelled there
 // a_created, GetOrCreateSettings, FreeSettingsIfCreated: GUESS(low)

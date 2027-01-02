@@ -16,6 +16,7 @@
 // VisitGraphs6b7c40: GUESS(low); after VisitGraphs in gamebryo/nianimation/IAnimationGraphManagerHolder_6b7b30.h
 // VisitActiveGraph, Visitor, a_visitor, OnAnimationGraphsRemoved, a_newManager, a_oldManager: GUESS(low)
 // Actor::PostChangeAnimationManager: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectREFR::PostChangeAnimationManager: GUESS(low); the override of the same slot that the one of Actor calls first
 // BSTEventSource, BSTEventSink, BSEventNotifyControl: from leaves/BSTEventSource.h, labelled there
 // GetRagdollTransform, GetActiveRagdollTransform, g_identityTransform20cefc0, delta, GetProcessLevel, IsNoSim, kAnimAngleMod, kNoSimBit, kNoProcess, kHighLevel, GraphArray: GUESS(low)
 // a_delta, a_angles, a_angle, a_holder, a_functor, a_matrix, a_scale, Unk* and unk*: GUESS(low)
@@ -41,7 +42,6 @@
 #include "skyrim_shared/refs/BSPointerHandle_2e7400.h"
 #include "../forms/TESForm.h"
 
-class Actor;
 class TESBoundObject;
 struct BSAnimationGraphEvent;
 struct bhkCharacterMoveFinishEvent;
@@ -125,7 +125,7 @@ public:
     void SetAnimationAngleMod(const NiPoint3& a_angles);  // callee at 0x7024f0
     void SetAnimationAngleModZ(float a_angle);            // callee at 0x702430
     void SetAnimationAngleModX(float a_angle);            // callee at 0x702470
-    void OnAnimationGraphsRemoved();                      // guess: named after when Actor calls it; what it resets is not known here
+    void OnAnimationGraphsRemoved();                      // callee at 0x721a90; guess: named after when Actor calls it, what it resets is not known here
 
     std::uint64_t unk000[38];    // 000
     std::uint32_t unk130;        // 130
@@ -321,6 +321,8 @@ public:
 
     void SetRotationZ(float a_angleZ);             // callee at 0x2f0e20
     void SetPosition(const NiPoint3& a_position);  // callee at 0x2f0ef0
+
+    void PostChangeAnimationManager(const BSTSmartPointer<BSAnimationGraphManager>& a_newManager, const BSTSmartPointer<BSAnimationGraphManager>& a_oldManager) override;  // callee at 0x2fd630
 
     OBJ_REFR      data;      // 40
     std::uint64_t unk60[8];  // 60

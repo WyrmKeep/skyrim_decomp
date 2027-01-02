@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00960000_od.cpp:11674 resembles hkGeometry::operator new (operatornew in the origin check) (found by a similarity scan after drafting; that file was not opened for the scan or for the placement form; nothing was adapted from it here; CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
-// Triangle, a, b, c, material, a_size, a_place, AppendTrianglesTo, AppendVerticesTo, hkGeometry, ~hkGeometry, a_ptr, vertices, triangles, GeometryUtil, Append: GUESS(low); offsets and sizes are from the listing
+// Triangle, a, b, c, material, a_size, a_place, AppendTrianglesTo, AppendVerticesTo, hkGeometry, ~hkGeometry, hkGeometry::operator delete, a_ptr, vertices, triangles, GeometryUtil, Append: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>

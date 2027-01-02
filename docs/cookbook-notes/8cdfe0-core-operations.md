@@ -1,9 +1,9 @@
-# 0x8cdfe0 CreateSearchWanderPath
+# 0x8cdfe0 CombatPathUtilities::CreateGenericPath
 
 <!-- tags: wall/register-schedule, construct/destructor, sibling/fo4 -->
 
-- Function: 0x8cdfe0 CreateSearchWanderPath
-- Label: GUESS(low)
+- Function: 0x8cdfe0 CombatPathUtilities::CreateGenericPath
+- Label: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 - Outcome: fixed
 - Cause: register-allocation
 - Best score: 481/481
@@ -20,5 +20,5 @@ The draft read the values of the temporary request again while the path was buil
 
 ## Spelling that fixed it
 
-Write the function like the merged `CombatPathUtilities::CreateGenericPath`, for the goal `CombatPathingGoalPolicySearchWander`, and
-let the compiler see the body of the goal's destructor.
+Instantiate the merged template `CombatPathUtilities::CreateGenericPath` for the goal `CombatPathingGoalPolicySearchWander`, and let
+the compiler see the body of the goal's destructor.

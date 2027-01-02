@@ -4,7 +4,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1082d70 bhkShape::SaveBinary
 // Adapted bodies: bhkShape::SaveBinary, from bhkConvexTransformShape::SaveBinary of bshavok/bhkConvexTransformShape_10acb20.cpp
-// The symbol files call it bhkShape::SaveBinary_140DDC8B0; the suffix is only an address in an older build.
 #include "bhkShape_1082d70.h"
 
 // Writes the shape's settings record with its current material, in the byte order of the file.

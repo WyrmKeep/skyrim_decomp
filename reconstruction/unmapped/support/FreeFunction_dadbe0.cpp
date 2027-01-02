@@ -6,7 +6,7 @@
 // Adapted bodies: String_cfdd30::DataDesc::GetSize and DataDesc::Release, through String_cfdd30.h (momusdigital/f4_decomp@ac7151ed, CC0-1.0; the files are named in String_cfdd30.cpp)
 #include "FreeFunction_dadbe0.h"
 
-// Script function of the Point class: returns the coordinates as text, in the form "(x=1, y=2)".
+// Script function of the Point class: returns both coordinates as text, each with its name, in one pair of brackets.
 void FormatPoint(const GASFnCall& a_call)
 {
     if (!a_call.CheckThisPtr_d0c840(kObjectType_Point)) {

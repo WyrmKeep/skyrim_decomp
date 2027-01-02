@@ -1,7 +1,7 @@
 // Source exposure: mixed (the Fallout 4 sibling decompilation, read but not used; merged units; community headers; the pinned image listing).
 // Code origin: original, modelled on the merged Sizing::mpSizer::AddSpace and Insert; checked against the pinned image.
 // SPDX-License-Identifier: CC0-1.0
-// 0x15f9ba0 mpSizer::Add
+// 0x15f9ba0 Sizing::mpSizer::Add
 // Adapted bodies: none
 #include "SizerItem_15f9ba0.h"
 

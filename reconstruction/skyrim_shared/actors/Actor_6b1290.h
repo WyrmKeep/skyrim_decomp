@@ -8,8 +8,8 @@
 
 #include "Actor_6b1ab0.h"
 
-// The one listener that hears the animation events of every actor.
-extern BSTEventSink<BSAnimationGraphEvent>* g_actorAnimationEventSink;
+// Guess: one listener that hears the animation events of every actor.
+extern BSTEventSink<BSAnimationGraphEvent>* g_actorAnimationEventSink;  // data at 0x3230a38
 
 // Removes the listeners that an actor has added to an animation graph.
 struct RemoveAnimEventSinksVisitor

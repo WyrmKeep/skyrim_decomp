@@ -7,8 +7,8 @@
 #include "../../thirdparty/scaleform/GASPointProto_dad2b0.h"
 #include "FormatString_da75e0.h"
 
-extern const char g_textXLabel[];             // "(x="
-extern const char g_textYLabel[];             // ", y="
-extern const char g_textCloseParen1b5a664[];  // ")", data at 0x1b5a664
+extern const char g_textXLabel[];             // data at 0x1a31d74; opens the bracket and names the first coordinate
+extern const char g_textYLabel[];             // data at 0x1a31d78; separates the two and names the second
+extern const char g_textCloseParen1b5a664[];  // data at 0x1b5a664; closes the bracket
 
 void FormatPoint(const GASFnCall& a_call);  // compared: 0xdadbe0
