@@ -3,10 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxState, GFxState::StateType, GFxState::StateType::kFileOpener, GFxState::StateType::kIMEManager, GFxState::StateType::kSharedObject, GFxStateBag, GFxStateBag::GetStateBagImpl, GFxStateBag::SetState, GFxStateBag::GetStateAddRef, GFxMovieRoot, GFxMovieRoot::GetHeap, GFxMovieRoot::heap, GFxCharacter, GFxCharacter::parentClip, GFxCharacter::colorTransform, GFxASCharacter, GFxSprite, GFxSprite::movieRoot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxSprite::PlayState, GFxSprite::PlayState::kPlaying, GFxSprite::PlayState::kStopped: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there the enumeration belongs to GFxMovie
+// GFxSprite::GetTarget: GUESS(low)
 // GFxASCharacter::GetCharacterHandle_d31c90: CRASHLOGGER_PDB(59818@2026.10.24); a member of DisplayObjectBase there
 // RefCountBase::Release_cf3270, GFxState::Release_cf3250: CRASHLOGGER_PDB(59818@2026.10.24); members of GRefCountNTSImpl and GRefCountImpl there
 // RefCountBase, CountedPtr, CountedPtr::Adopt, CharacterProxy, CharacterHandle, ShapeDrawing, StatePtr, FocusGroup, CharacterLog, ColorTransform, DisplayList: GUESS(low) STANDIN
-// RefCountBase::AddRef, RefCountBase::refCount, CountedPtr::Share, CountedPtr::TakeOver, CountedPtr::get, CountedPtr::object, CharacterProxy::Release, CharacterProxy::refCount, CharacterProxy::character, CharacterHandle::path, ShapeDrawing::BeginFill_e07370, ShapeDrawing::BeginEmptyFill_e074e0, ShapeDrawing::MoveTo_e070a0, ShapeDrawing::LineTo_e07070, ShapeDrawing::CurveTo_e06e80, StatePtr::get, StatePtr::state, FocusGroup::focused, GFxMovieRoot::GetFocused, GFxMovieRoot::GetLevel_d48630, GFxMovieRoot::LoadVariables_d43350, GFxMovieRoot::LoadFile_d41da0, GFxMovieRoot::Functiond42010, a_path, a_address, a_environment, a_method, a_loader, GFxMovieRoot::kFlag_400, GFxMovieRoot::flags25e0, GFxMovieRoot::focusGroups, GFxMovieRoot::groupOfController, CharacterLog::LogScriptError_d36170, ColorTransform::Channel, ColorTransform::Channel::kRed, ColorTransform::Channel::kGreen, ColorTransform::Channel::kBlue, ColorTransform::Channel::kAlpha, ColorTransform::Part, ColorTransform::Part::kFactor, ColorTransform::Part::kOffset, ColorTransform::values, GFxCharacter::kScriptableBit, GFxCharacter::kScriptDepthOffset, GFxCharacter::kHighestDepth, GFxCharacter::OnTransformChanged, GFxCharacter::GetMovieRoot, GFxCharacter::GetType, GFxCharacter::SetColorTransform, GFxCharacter::IsScriptable, GFxCharacter::log, GFxCharacter::depth, GFxCharacter::flags, GFxASCharacter::GetHandle, GFxASCharacter::GetVersion_d35710, GFxASCharacter::MarkChangedByScript_d35d50, GFxASCharacter::Duplicate_d314a0, GFxASCharacter::handle, DisplayList::kNotFound, DisplayList::FindIndex_d3ada0, DisplayList::SwapDepths_d3b870, DisplayList::characters, GFxSprite::GetCurrentFrame, GFxSprite::FindLabeledFrame, GFxSprite::GotoFrame, GFxSprite::SetPlayState, GFxSprite::GetTarget_d606c0, GFxSprite::SwapDepths, GFxSprite::PrepareDrawing_d5b600, GFxSprite::displayList, GFxSprite::drawing: GUESS(low)
+// RefCountBase::AddRef, RefCountBase::refCount, CountedPtr::Share, CountedPtr::TakeOver, CountedPtr::get, CountedPtr::object, CharacterProxy::Release, CharacterProxy::refCount, CharacterProxy::character, CharacterHandle::path, ShapeDrawing::BeginFill_e07370, ShapeDrawing::BeginEmptyFill_e074e0, ShapeDrawing::MoveTo_e070a0, ShapeDrawing::LineTo_e07070, ShapeDrawing::CurveTo_e06e80, StatePtr::get, StatePtr::state, FocusGroup::focused, GFxMovieRoot::GetFocused, GFxMovieRoot::GetLevel_d48630, GFxMovieRoot::LoadVariables_d43350, GFxMovieRoot::LoadFile_d41da0, GFxMovieRoot::Functiond42010, a_path, a_address, a_environment, a_method, a_loader, GFxMovieRoot::kFlag_400, GFxMovieRoot::flags25e0, GFxMovieRoot::focusGroups, GFxMovieRoot::groupOfController, CharacterLog::LogScriptError_d36170, ColorTransform::Channel, ColorTransform::Channel::kRed, ColorTransform::Channel::kGreen, ColorTransform::Channel::kBlue, ColorTransform::Channel::kAlpha, ColorTransform::Part, ColorTransform::Part::kFactor, ColorTransform::Part::kOffset, ColorTransform::values, GFxCharacter::kScriptableBit, GFxCharacter::kScriptDepthOffset, GFxCharacter::kHighestDepth, GFxCharacter::OnTransformChanged, GFxCharacter::GetMovieRoot, GFxCharacter::GetWorldMatrix, GFxCharacter::GetType, GFxCharacter::SetColorTransform, GFxCharacter::IsScriptable, GFxCharacter::log, GFxCharacter::depth, GFxCharacter::flags, GFxASCharacter::GetHandle, GFxASCharacter::GetVersion_d35710, GFxASCharacter::MarkChangedByScript_d35d50, GFxASCharacter::Duplicate_d314a0, GFxASCharacter::handle, DisplayList::kNotFound, DisplayList::FindIndex_d3ada0, DisplayList::SwapDepths_d3b870, DisplayList::characters, GFxSprite::GetCurrentFrame, GFxSprite::FindLabeledFrame, GFxSprite::GotoFrame, GFxSprite::SetPlayState, GFxSprite::GetTarget_d606c0, GFxSprite::SwapDepths, GFxSprite::PrepareDrawing_d5b600, GFxSprite::displayList, GFxSprite::drawing: GUESS(low)
 // Adapted bodies, all MIT and treated as adapted: CountedPtr::~CountedPtr, StatePtr::~StatePtr, shaped like CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:77; RefCountBase::AddRef, shaped like CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GRefCountNTSImpl.cpp:5.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:15053 resembles CountedPtr::~CountedPtr (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -17,6 +18,7 @@
 
 class GFxASCharacter;
 class GFxSprite;
+class GMatrix2D;
 
 // A count of references for objects that one thread uses.
 class RefCountBase
@@ -415,6 +417,9 @@ public:
     }
     bool IsScriptable() const { return static_cast<bool>((flags >> kScriptableBit) & 1); }
 
+    // Gives the matrix that leads from the space of the character to that of the stage.
+    void GetWorldMatrix(GMatrix2D* a_matrix) const;  // callee at 0xd35960
+
     std::uint64_t unk10;       // 10
     CharacterLog log;          // 18
     std::uint32_t unk20;       // 20
@@ -478,6 +483,7 @@ public:
 
     // The movie clip that a script function was called on: its object, or the target of the environment without one. Null for any other object.
     static GFxSprite* GetTarget_d606c0(const GASFnCall& a_call);
+    static GFxSprite* GetTarget(const GASFnCall& a_call);  // callee at 0xd606c0
 
     // Exchanges the characters at two depths, or moves one when the other depth is empty.
     bool SwapDepths(std::int32_t a_depth, std::int32_t a_otherDepth)
