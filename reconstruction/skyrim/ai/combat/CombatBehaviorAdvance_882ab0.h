@@ -129,7 +129,8 @@ public:
     }
     ~TargetLocationsPointer_8875c0()
     {
-        // The pointer drops its count itself and frees the object with the last one, as ReleaseSceneObject does in gamebryo/nimain/SceneObjectRef.h.
+        // The count is shared by threads. The pointer drops it itself, as the one of the other combat paths does (CombatPathRequestGeneric_89c800.h,
+        // CombatPathBuilderT_8871a0.h).
         if (ptr && _InterlockedDecrement(reinterpret_cast<volatile long*>(&ptr->_refCount)) == 0) {
             ptr->DeleteThis();
         }

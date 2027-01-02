@@ -40,10 +40,7 @@ struct PathSmootherEnd
     // The points come from the scrap heap of the running thread.
     static void* operator new(std::size_t a_size)
     {
-        if (g_memoryManagerState != 2) {
-            g_memoryManager.SetUpOnce(&g_memoryManagerState);
-        }
-        return g_memoryManager.GetThreadScrapHeap(0)->Allocate(a_size, 8);
+        return MemoryManager::Instance().GetThreadScrapHeap(0)->Allocate(a_size, 8);
     }
 
     std::int32_t  state;          // 00
