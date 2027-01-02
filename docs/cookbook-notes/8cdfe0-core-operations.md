@@ -1,22 +1,24 @@
-# 0x8cdfe0 Obj8cdfe0::Function8cdfe0
+# 0x8cdfe0 CreateSearchWanderPath
 
-<!-- tags: wall/register-schedule -->
+<!-- tags: wall/register-schedule, construct/destructor, sibling/fo4 -->
 
-- Function: 0x8cdfe0 Obj8cdfe0::Function8cdfe0
+- Function: 0x8cdfe0 CreateSearchWanderPath
 - Label: GUESS(low)
-- Outcome: unsolved
+- Outcome: fixed
 - Cause: register-allocation
-- Best score: 86/481 (aligned_matching_bytes)
-- Attempts: 3
+- Best score: 481/481
+- Attempts: 3 measured forms in the earlier record; the later session started from the merged 0x8a5bc0
 
 ## What differed
 
-Both paths retain temporary storage for the request but reuse fewer coordinates across construction of the path.
+The draft read the values of the temporary request again while the path was built; the original keeps them in registers.
 
 ## Spellings tried that did not help
 
-Compared direct reference increments in the goal copy with copying each counted member through its own constructor and tried stack protection.
+- Direct reference counting in the copy of the goal, or a copy constructor for each counted member.
+- A destructor of the goal that is only declared.
 
 ## Spelling that fixed it
 
-Unsolved. The combination of temporary ownership and the path constructor signature may control which values survive the base call.
+Write the function like the merged `CombatPathUtilities::CreateGenericPath`, for the goal `CombatPathingGoalPolicySearchWander`, and
+let the compiler see the body of the goal's destructor.
