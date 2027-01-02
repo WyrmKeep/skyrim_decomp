@@ -1,6 +1,7 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; sibling symbol map; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // ModelLoader: SYMBOLS(tesv-2013-map)
+// QueueHead, a_handle, a_head, a_priority, a_parent: GUESS(low); QueueHead as in the merged bssystem/QueuedCharacter_198db0.h
 // ModelLoaderQueue, ModelLoaderMap08, Function1966e0, Function196cc0, Function1998c0, Function19dfa0, g_tls_0x5d0, unk00, unk08, unk18, lock98, map08, queue10: GUESS(low) STANDIN
 #pragma once
 
@@ -8,7 +9,14 @@
 #include <cstddef>
 #include <cstdint>
 
+class QueuedFile;
+class QueuedHead;
 class TESObjectCELL;
+class TESObjectREFR;
+template <class T>
+class BSPointerHandle;
+template <class T>
+class BSTSmartPointer;
 
 // Non-zero on the threads that take the removal path below.
 extern __declspec(thread) bool g_tls_0x5d0;
@@ -30,6 +38,9 @@ class ModelLoader
 public:
     void Function1966e0(TESObjectCELL* a_cell);
     void Function196cc0(void* a_arg);
+
+    // Starts loading the head of a reference and hands the load out in a_head.
+    void QueueHead(const BSPointerHandle<TESObjectREFR>& a_handle, BSTSmartPointer<QueuedHead>& a_head, std::uint32_t a_priority, QueuedFile* a_parent);  // compared: 0x195830
 
     std::uint8_t     unk00[0x08];  // 00
     ModelLoaderMap08 map08;        // 08
