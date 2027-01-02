@@ -58,14 +58,6 @@
 // ActorState::IsWindingUpAttack, ActorState::SetAttackState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there a member of Actor
 // ActorMagicCaster, CombatInventoryItem, EffectSetting, MagicItem, CombatInventory, CombatBlackboard, EnchantmentItem, BSPathingLocation, CombatBehaviorController: declared here only; labelled in ActorMagicCaster.h, CombatInventory.h, CombatMagicItemData.h, CombatPath.h
 // BSHandleRefObject::~BSHandleRefObject: EXE_RTTI
-// CombatMember, CombatMember::memberHandle, CombatGroup::members: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged CombatGroupManager854230_854300.h
-// Actor::combatController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/ai/Actor.h
-// CombatMember::unk04, CombatMember::unk08, CombatGroup::unk38, Actor::unk168, Actor::Function6a2460, BGSWorldLocation::GetDistanceSquared, BGSWorldLocation::Function86a7a0, a_kind: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14256bf20.cpp:19 resembles BSTArray::begin (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
-// BSTArray::operator[] resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT; found by the origin check; nothing was adapted from it)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141130000_c_f5.cpp:301 resembles CheckDistanceProxy::operator< (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410d0000_0_o2.cpp:287 resembles CombatController::GetAttacker (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141050000_9_f4.cpp:114 resembles CombatController::GetTarget (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include "../../../gamebryo/nimain/NiPointer.h"
@@ -183,9 +175,6 @@ struct BGSWorldLocation
 
     NiPoint3 location;  // 00
     void*    space;     // 10
-
-    float GetDistanceSquared(const BGSWorldLocation& a_other) const;  // callee at 0x2a0ef0
-    float Function86a7a0(const BGSWorldLocation& a_other) const;      // callee at 0x86a7a0
 };
 static_assert(sizeof(BGSWorldLocation) == 0x18, "BGSWorldLocation size");
 
@@ -609,7 +598,6 @@ public:
     ActorHandle Function687400();                  // callee at 0x687400
     TargetLocationData* Function6a2300(Actor* a_target, std::uint32_t a_type);  // callee at 0x6a2300
     bool  Function6cba30();                        // callee at 0x6cba30
-    bool  Function6a2460(Actor* a_other, std::int32_t a_kind);  // callee at 0x6a2460
     void  Function6a4e10();                        // callee at 0x6a4e10
     bool  IsRunning() const;                       // callee at 0x6742a0
     bool  ShouldAttackKillActor(Actor* a_target);         // callee at 0x6c9200
@@ -619,9 +607,7 @@ public:
 
     std::uint32_t unk0D0[10];      // 0D0
     AIProcess*    currentProcess;  // 0F8
-    std::uint32_t unk100[24];      // 100
-    CombatController* combatController;  // 160
-    std::uint32_t unk168[36];      // 168
+    std::uint32_t unk100[62];      // 100
     TESRace*      race;            // 1F8
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
@@ -877,15 +863,6 @@ public:
 };
 
 // The allies fighting on one side.
-// One fighter of a group.
-struct CombatMember
-{
-    ActorHandle memberHandle;  // 00
-    float       unk04;         // 04
-    float       unk08;         // 08
-};
-static_assert(sizeof(CombatMember) == 0x0C, "CombatMember size");
-
 class CombatGroup
 {
 public:
@@ -899,8 +876,7 @@ public:
 
     void*                      unk00;    // 00
     BSTArray<CombatTarget> targets;  // 08
-    BSTArray<CombatMember>     members;    // 20
-    std::uint32_t              unk38[38];  // 38
+    std::uint32_t              unk20[44];  // 20
     float                      groupStrength;  // D0
     std::uint32_t              unkD4[3];  // D4
     BSPathingLOSGridMap*          pathingLOSGridMap;  // E0

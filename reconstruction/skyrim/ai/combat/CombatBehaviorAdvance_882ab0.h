@@ -7,6 +7,7 @@
 // CombatTargetLocationSearch, CombatTargetLocationSearchResult: EXE_RTTI STANDIN; only the members used here are declared
 // result, array1, array2, target, target_formid, P, r, me_r, field_68, field_6C, CombatTargetLocationSearchResult::search, ans: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged CombatTargetLocationSearch_85a3c0.h and CombatTargetLocationSearchResult_85a770.h
 // searcher, unk70, SearchPlace85a3c0: GUESS(low)
+// hRef, Location, fRadius, UpdateRefTimer: GUESS(low); as in the merged CombatPathRequestGeneric_8875c0.h
 // NavmeshTriangleHandle_8875c0, BSFastNavmeshTriLocation_8875c0, TargetLocationsPointer_8875c0, CreateGenericPath: STANDIN GUESS(low); as in the merged CombatPathRequestGeneric_8875c0.h and CombatPathRequestGeneric_887820.h, labelled there
 // CombatNavmeshSearch, CombatPathingGoalPolicyFindTargetLocation_8875c0, CombatPathingSearchPolicyStandard, CombatPathDestinationRef_8875c0: EXE_RTTI STANDIN; only the members used here are declared
 // NavmeshTriangleHandle_8875c0::navMesh, triIndex, position, BSFastNavmeshTriLocation_8875c0, nodes, CombatPathingGoalPolicyFindTargetLocation_8875c0::search, pathingRequest, unk08, unk09, unk0A, unk0B, unk00, GoalPolicy, SearchPolicy, Destination, a_actor, a_target, a_distance, a_innerDistance, a_outerDistance, a_search, a_object, a_ref, a_radius, a_goalPolicy, a_searchPolicy, a_destination, a_parameters, a_path, a_size, ptr: GUESS(low)
@@ -128,7 +129,7 @@ public:
     }
     ~TargetLocationsPointer_8875c0()
     {
-        // The count is shared by threads; the pointer is read again for the call that frees the object.
+        // The pointer drops its count itself and frees the object with the last one, as ReleaseSceneObject does in gamebryo/nimain/SceneObjectRef.h.
         if (ptr && _InterlockedDecrement(reinterpret_cast<volatile long*>(&ptr->_refCount)) == 0) {
             ptr->DeleteThis();
         }
@@ -169,8 +170,12 @@ class CombatPathDestinationRef_8875c0
 public:
     CombatPathDestinationRef_8875c0(TESObjectREFR* a_ref, float a_radius);  // callee at 0x8dbce0
 
-    std::uint64_t unk00[6];  // 00
+    std::uint32_t    hRef;            // 00
+    BGSWorldLocation Location;        // 08
+    float            fRadius;         // 20
+    AITimer          UpdateRefTimer;  // 24
 };
+static_assert(offsetof(CombatPathDestinationRef_8875c0, fRadius) == 0x20, "CombatPathDestinationRef_8875c0::fRadius offset");
 static_assert(sizeof(CombatPathDestinationRef_8875c0) == 0x30, "CombatPathDestinationRef_8875c0 size");
 
 // Makes a path that follows the given rules to the given destination.

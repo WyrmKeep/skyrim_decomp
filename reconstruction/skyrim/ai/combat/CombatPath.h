@@ -25,8 +25,6 @@
 // CurrentController, Pathing::MakePathingLocation, CombatPath::GetPathingRequest, CombatPath::Update, CombatPath::Start, CombatPath::Stop, CombatPath::GetPathDestination, CombatPath::AddAvoidNode, CombatPath::CalculateSpeed, CombatPathUtilities::CreatePath, CombatPathUtilities::CreateStraightPath, CombatPathUtilities::CreateRotatePath, CombatPathUtilities::CreateFlyingAttackPath, CombatPathUtilities::CreateOrbitPath, CombatBehaviorEquipContext::slot, CombatBehaviorEquipContext::item, CombatBehaviorEquipContext::equipped, CombatBehaviorContextMelee::CheckAttackRange, CombatBehaviorContextMelee::StartAttack, CombatBehaviorContextMelee::reach, CombatTargetLocation::CheckAngle, CombatBehaviorContextCloseMovement::CheckOutOfRange, CombatBehaviorContextCloseMovement::CheckOutOfPosition, CombatBehaviorContextCloseMovement::CheckShouldStop, CombatBehaviorContextCloseMovement::aimController, CombatBehaviorContextCloseMovement::targetLocation, CombatBehaviorContextBlock::CheckStopBlocking, CombatAnimation::Execute, CombatTargetMapUtilities::ReserveCurrentLocation, CombatAimController::SetAim, CombatAimController::GetTarget, CombatAimController::GetAttacker, CombatAimController::aimLocation, CombatAimController::targetHandle, CombatAimController::priority, CombatAimController::ownerID, CombatTrackTargetAimController::maxDistance, CombatTrackTargetAimController::trackLastSeen, CombatCoverLocation::coverLocation, CombatCoverLocation::attackLocation, CombatBehaviorContextCover::coverLocation, CombatBehaviorContextFlankingMovement::CheckShouldStalk, CombatBehaviorContextFlankingMovement::CheckShouldStop, CombatBehaviorContextFlankingMovement::targetLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members are spelled there with a type prefix (spPath, fReach)
 // CombatPathUtilities, CombatTargetMapUtilities: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; only the members used here are declared
 // CombatManager::StartDialogue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there a member of CombatDialogueManager
-// BSTTuple: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared only, defined in bscore/BSTTuple_65a5d0.h
-// BSScrapArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // CombatPathSpeedController: EXE_RTTI
 // CombatPath::SetSpeedController, CombatAimController::Function80a280, a_controller: GUESS(low)
 #pragma once
@@ -102,10 +100,6 @@ extern Pathing* g_pathing31df208;  // data at 0x31df208
 class BSPathingAvoidNode;
 
 class CombatPathSpeedController;
-template <class T1, class T2>
-struct BSTTuple;
-template <class T>
-class BSScrapArray;
 
 class CombatPathingRequest
 {
@@ -178,7 +172,6 @@ public:
     static CombatPath* CreateStraightPath(Actor* a_actor, const NiPoint3& a_location, float a_distance, std::uint32_t a_flags);  // callee at 0x8ed500
     static CombatPath* CreateRotatePath(Actor* a_actor, const BGSWorldLocation& a_location, std::uint32_t a_flags);  // callee at 0x8ed620
     static CombatPath* CreatePath(Actor* a_actor, const NiPoint3& a_location, float a_distance, std::uint32_t a_flags);  // callee at 0x8eca50
-    static CombatPath* CreatePath(Actor* a_actor, const BSScrapArray<BSTTuple<BGSWorldLocation, float>>& a_locations, std::uint32_t a_flags);  // callee at 0x8ece50
     static CombatPath* CreateFlyingAttackPath(Actor* a_actor, Actor* a_target, std::uint32_t a_flags);  // callee at 0x8edcc0
     static CombatPath* CreateOrbitPath(Actor* a_actor, const BGSWorldLocation& a_location, float a_radius, std::uint32_t a_flags);  // callee at 0x8ed770
 };

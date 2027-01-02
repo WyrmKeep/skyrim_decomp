@@ -20,6 +20,7 @@
 // Free, Add, Clear, iSize, iAllocSize, pBuffer, pAllocator, unk00, a_text, a_rhs, a_name, a_path, a_mode, a_open: GUESS(low)
 // a_allocator, a_allocSize, a_itemSize, a_count, a_newCount, a_frontCount, a_shift, a_backCount, a_item, a_storage, a_files, a_buffer, a_size, a_format, count, item, index, i: GUESS(low)
 // thirdFile, secondFile, firstFile, archiveName, files, path, file: GUESS(low)
+// BSStorage, BSSystemFile, WriteBuffer, _refCount, swapBytes, buffer, bWriteToBuffer, file, flags, unknown04, handle, unk30, unk31, goodForRead: GUESS(low) STANDIN; as in the merged bssystem/BSSystemFileStorage_ec3260.h
 #pragma once
 
 #include <cstddef>
@@ -142,16 +143,44 @@ public:
 };
 static_assert(sizeof(BSTArray<Functionec2170>) == 0x18, "BSTArray size");
 
+struct WriteBuffer;
+
+// Something that is read from or written to. The members are those of bssystem/BSSystemFileStorage_ec3260.h, whose constructor has a flag as its
+// last parameter; this command passes the number 2.
+class BSStorage
+{
+public:
+    virtual ~BSStorage();  // 00
+
+    std::uint32_t _refCount;       // 08
+    bool          swapBytes;       // 0C
+    WriteBuffer*  buffer;          // 10
+    bool          bWriteToBuffer;  // 18
+};
+static_assert(sizeof(BSStorage) == 0x20, "BSStorage size");
+
+// A file of the system.
+struct BSSystemFile
+{
+    std::uint32_t flags;      // 00
+    std::uint32_t unknown04;  // 04
+    void*         handle;     // 08
+};
+static_assert(sizeof(BSSystemFile) == 0x10, "BSSystemFile size");
+
 // A file of the system that is read and written as a storage, reduced to the calls this command makes.
-class BSSystemFileStorage
+class BSSystemFileStorage : public BSStorage
 {
 public:
     BSSystemFileStorage(const char* a_path, std::uint32_t a_mode, std::uint32_t a_open);  // callee at 0xec3260
-    ~BSSystemFileStorage();                                                             // callee at 0xec32f0
+    ~BSSystemFileStorage() override;                                                    // callee at 0xec32f0
 
     bool IsGood();  // callee at 0xec3320
 
-    std::uint8_t unk00[0x38];  // 00
+    BSSystemFile file;         // 20
+    bool         unk30;        // 30
+    bool         unk31;        // 31
+    bool         goodForRead;  // 32
 };
 static_assert(sizeof(BSSystemFileStorage) == 0x38, "BSSystemFileStorage size");
 
