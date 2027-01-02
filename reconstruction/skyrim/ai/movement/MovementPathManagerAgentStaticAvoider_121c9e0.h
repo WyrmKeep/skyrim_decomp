@@ -12,7 +12,8 @@
 // errorDistanceThreshold, errorTimeThreshold: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged MovementPathManagerAgentStaticAvoider_121c810.h
 // BSPathingAvoidNode, BSPathingAvoidNode::Point1, BSPathingAvoidNode::Point2, BSPathingAvoidNode::fRadius, BSPathingAvoidNode::fCost, BSPathingAvoidNode::eType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged CombatPath_8d9320.h
 // MovementManager, BSTSingletonExplicit, MovementManager::movementBlockedMessage, instance: as in MovementManager_11fd4f0.h, labelled there
-// IMovementState::DoGetLocation, IMovementControllerRegisterInterface::GetInterface, MovementPathManagerAgentStaticAvoider::Update, Slot01, Slot02, Slot03, GetPredictedLocation, unk04, unk0C, unk20, unkB8, unk00, time, result, MovementPathManagerAgentReturnData::location, radius, actorRadius, registerInterface, progress, avoidNodes: GUESS(low)
+// IMovementState::DoGetLocation, IMovementControllerRegisterInterface::GetInterface: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged MovementAgentPathFollowerStandard_11d0ee0.h
+// MovementPathManagerAgentStaticAvoider::Update, Slot01, Slot02, Slot03, GetPredictedLocation, unk04, unk0C, unk20, unkB8, unk00, time, result, MovementPathManagerAgentReturnData::location, radius, actorRadius, registerInterface, progress, avoidNodes: GUESS(low)
 // g_name3350af0, g_messageInterfaceName3350a40, a_data, a_result, a_location, a_name, a_message, a_point, a_radius, a_cost, a_scale, a_rhs, a_x, a_y, a_z: GUESS(low)
 // g_bStaticAvoidanceTriggerMovementBlocked20d4408, g_fAcceptableErrorRatio20d4468, g_fDefaultAvoidNodeCost20d4480, g_fDefaultStaticAvoidNodeRadius20d4498: OBSERVED; the setting's own name string in the image
 // BSTSmallArray::data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the adapted body, via bscore/BSTSmallArray_7dd8c0.h

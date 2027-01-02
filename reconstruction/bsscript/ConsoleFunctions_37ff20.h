@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; sibling sources (fo4-private) through the merged bscore/BSTArray_ce0a20.h; the executable's run-time type information).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; a name of a 2013 map; the pinned image listing; sibling sources (fo4-private) through the merged bscore/BSTArray_ce0a20.h; the executable's run-time type information).
 // Code origin: original reconstruction from the pinned image listing; the array class follows reconstruction/bscore/BSTArray_ce0a20.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
@@ -18,10 +18,13 @@
 // Functionec2310, FormatString, g_format18432c4: GUESS(low); the first two as the merged units name them
 // AddUninitialized, BSTArray::Add: SIBLING(fo4-private@1b765c70, author-permission); Add is AddUnchecked of the merged bscore/BSTArray_ce0a20.h
 // BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Free, Clear, iSize, iAllocSize, pBuffer, pAllocator, unk00, a_text, a_rhs, a_name, a_path, a_mode, a_open: GUESS(low)
+// BSTArray::Clear: SYMBOLS(tesv-2013-map); as in the merged bscore/BSTArray_ce0a20.h
+// Free, iSize, iAllocSize, pBuffer, pAllocator, unk00, a_text, a_rhs, a_name, a_path, a_mode, a_open: GUESS(low)
 // a_allocator, a_allocSize, a_itemSize, a_count, a_newCount, a_frontCount, a_shift, a_backCount, a_item, a_storage, a_files, a_buffer, a_size, a_format, count, item, index, i: GUESS(low)
 // thirdFile, secondFile, firstFile, archiveName, files, path, file: GUESS(low)
-// BSStorage, BSSystemFile, WriteBuffer, _refCount, swapBytes, buffer, bWriteToBuffer, file, flags, unknown04, handle, unk30, unk31, goodForRead: GUESS(low) STANDIN; as in the merged bssystem/BSSystemFileStorage_ec3260.h
+// BSStorage, BSSystemFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; as in the merged bssystem/BSSystemFileStorage_ec3260.h
+// swapBytes, buffer, bWriteToBuffer, unk30, unk31, goodForRead: CRASHLOGGER_PDB(59818@2026.10.24); as in the same header
+// WriteBuffer, _refCount, BSSystemFileStorage::file, flags, unknown04, handle: GUESS(low); as in the same header
 #pragma once
 
 #include <cstddef>
