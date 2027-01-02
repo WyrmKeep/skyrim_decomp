@@ -10,8 +10,7 @@
 
 namespace {
     const std::uint32_t kCompressedFlag  = 0x00040000;
-    const std::uint32_t kLargeChunkID    = 0x58585858;  // "XXXX", the chunk that holds the size of the one after it
-    const std::uint32_t kChunkHeaderSize = sizeof(ChunkHeader);
+    const std::uint32_t kChunkHeaderSize = sizeof(ChunkHeader1ce180);
 }
 
 // Whether the data of the current record is stored compressed; that of the file header record never is.
@@ -23,16 +22,16 @@ inline bool TESFile::IsCompressed() const
 // Reads the type and the size of the next chunk; without one, both are cleared.
 bool TESFile::ReadChunkHeader()
 {
-    ChunkHeader   header;
-    std::uint32_t count = 0;
+    ChunkHeader1ce180 header;
+    std::uint32_t     count = 0;
     if (IsCompressed()) {
         const std::uint32_t offset = formoffset;
         if (!decompressedFormBuffer) {
             Function1cee60();
         }
         if (decompressedFormBuffer && offset < decompressedFormBufferSize) {
-            const ChunkHeader* stored = reinterpret_cast<const ChunkHeader*>(decompressedFormBuffer + offset);
-            header.id   = stored->id;
+            const ChunkHeader1ce180* stored = reinterpret_cast<const ChunkHeader1ce180*>(decompressedFormBuffer + offset);
+            header.type = stored->type;
             header.size = stored->size;
             count       = kChunkHeaderSize;
         }
@@ -55,12 +54,13 @@ bool TESFile::ReadChunkHeader()
         return false;
     }
     if (bigEndian) {
-        ByteOrder::Swap(header.id);
+        ByteOrder::Swap(header.type);
         ByteOrder::Swap(header.size);
     }
     actualChunkSize = header.size;
-    currentchunkID  = header.id;
-    if (currentchunkID == kLargeChunkID) {
+    currentchunkID  = header.type;
+    // a chunk of this type only holds the size of the one after it
+    if (currentchunkID == TESFile_1ce180::kLongChunkType) {
         std::uint32_t size = 0;
         ReadData(&size, sizeof(size));
         if (bigEndian) {
