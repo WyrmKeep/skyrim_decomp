@@ -2,7 +2,8 @@
 // Code origin: adapted from the merged constructor 0xc56ad0 of the same class, checked against the pinned image.
 // SPDX-License-Identifier: CC0-1.0
 // hkpExtendedMeshShape, ShapesSubpart, Subpart, hkpShape, hkArray, hkRefPtr, hkVector4, hkVector4f: declared and labelled in the included headers
-// g_zeroVector, g_identityRotation, g_absMask, g_equalTolerance: GUESS(low); as in bshavok/CinfoTransform.h, FreeFunction_c4de70.h and hkpMouseSpringAction_b99d80.h
+// g_vector19ba510, g_vector19ba670: the identity rotation and the zero vector, from the included hkReferencedObject_af3a50.h
+// g_absMask, g_equalTolerance: GUESS(low); as in hkpMouseSpringAction_b99d80.h
 // AppendDefaults, IsNear3, a_array, a_count, a_first, a_second, a_shapes, a_translation: GUESS(low)
 // SetPlacementFlags, a_flags, kShapesSubpart, kPlacementTag, kHasTranslation, kCoordinateBits: GUESS(low)
 // children, hasTranslation, distance, isNear, oldSize, storage: GUESS(low)
@@ -10,8 +11,6 @@
 
 #include "hkpExtendedMeshShape_c56dc0.h"
 
-extern const hkVector4 g_zeroVector;        // data at 0x19ba670
-extern const hkVector4 g_identityRotation;  // data at 0x19ba510, the rotation (0, 0, 0, 1)
 extern const __m128    g_absMask;           // data at 0x17f3db0, all bits but the sign
 extern const __m128    g_equalTolerance;    // data at 0x17f4250, 0.001 in every component
 

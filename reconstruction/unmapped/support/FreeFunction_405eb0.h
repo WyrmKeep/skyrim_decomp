@@ -431,12 +431,12 @@ struct TrapHitInfo405eb0
 {
     std::uint8_t    unk00[0x18];   // 00
     hkpCollidable*  collidable;    // 18
-    ObjectRefHandle targetHandle;  // 20
+    ObjectRefHandle trapHandle;    // 20
 };
 static_assert(offsetof(TrapHitInfo405eb0, collidable) == 0x18, "collidable offset");
-static_assert(offsetof(TrapHitInfo405eb0, targetHandle) == 0x20, "targetHandle offset");
+static_assert(offsetof(TrapHitInfo405eb0, trapHandle) == 0x20, "trapHandle offset");
 
-// Trap listener node holding the trap handle and last hit timestamp.
+// Trap listener node holding the target handle and last hit timestamp.
 class TrapEntry405eb0
 {
 public:
@@ -445,14 +445,14 @@ public:
     std::uint8_t    unk00[0x08];  // 00
     std::uint8_t    flags08;      // 08
     std::uint8_t    unk09[0x17];  // 09
-    ObjectRefHandle trapHandle;   // 20
+    ObjectRefHandle targetHandle; // 20
     std::uint8_t    unk24[0x2C];  // 24
     std::uint32_t   unk50;        // 50
     std::uint8_t    unk54[0x0C];  // 54
     std::int64_t    lastHitTime;  // 60
 };
 static_assert(offsetof(TrapEntry405eb0, flags08) == 0x08, "flags08 offset");
-static_assert(offsetof(TrapEntry405eb0, trapHandle) == 0x20, "trapHandle offset");
+static_assert(offsetof(TrapEntry405eb0, targetHandle) == 0x20, "targetHandle offset");
 static_assert(offsetof(TrapEntry405eb0, unk50) == 0x50, "unk50 offset");
 static_assert(offsetof(TrapEntry405eb0, lastHitTime) == 0x60, "lastHitTime offset");
 

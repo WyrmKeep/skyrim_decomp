@@ -17,8 +17,8 @@ hkpExtendedMeshShape::ShapesSubpart::ShapesSubpart(hkpShape* const* a_shapes, in
         children[i] = a_shapes[i];
     }
 
-    rotation = g_identityRotation;
+    rotation = g_vector19ba510;
 
-    const bool hasTranslation = !IsNear3(a_translation.m_quad, g_zeroVector.quad);
+    const bool hasTranslation = !IsNear3(a_translation.m_quad, g_vector19ba670.quad);
     SetPlacementFlags(translation, hasTranslation ? kHasTranslation : 0);
 }

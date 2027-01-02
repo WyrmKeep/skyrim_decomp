@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // The recipe names the older compiler that the Havok library was built with.
 // 0xb11580 hkbHandIkModifier::Activate
-// Adapted bodies: none
+// Adapted bodies: hkbHandIkModifier::Activate, after the merged 0xafac10
 #include "hkbHandIkModifier_b11580.h"
 
 // Gives each hand cleared working data and looks up the place on the character that the hand is attached to.

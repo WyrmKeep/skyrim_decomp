@@ -6,12 +6,12 @@
 // Adapted bodies: NiPointer::NiPointer(const NiPointer&), NiPointer::Acquire, NiPointer::Release, NiPointer::~NiPointer, NiPointer::operator= from momusdigital/f4_decomp@ac7151ed include/NiPointer.h (CC0-1.0); BSPointerHandleLookup::Lookup from skyrim_shared/refs/BSPointerHandleLookup.h (MIT).
 #include "FreeFunction_405eb0.h"
 
-// Handles a trap hit against a collidable target, throttling TESTrapHitEvent dispatch before notifying the trap reference.
+// Handles a trap hit against a collidable target, throttling TESTrapHitEvent dispatch before notifying the target reference.
 void Function405eb0(TrapEntry405eb0* a_self, TrapHitInfo405eb0* a_info, bool* a_outFlag)
 {
-    const ObjectRefHandle    trapHandle = a_self->trapHandle;
-    const ObjectRefHandlePtr trapRef(trapHandle);
-    if (trapRef) {
+    const ObjectRefHandle    targetHandle = a_self->targetHandle;
+    const ObjectRefHandlePtr targetRef(targetHandle);
+    if (targetRef) {
         hkpRigidBody* const body = a_info->collidable->GetRigidBody();
         hkVector4           hitVec1;
         hkVector4           hitVec2;
@@ -22,18 +22,18 @@ void Function405eb0(TrapEntry405eb0* a_self, TrapHitInfo405eb0* a_info, bool* a_
         if (static_cast<float>(elapsedTicks) * invFreq > g_trapHitCooldown209e468) {
             {
                 const std::uint32_t            motionType = body ? body->motion.type : 0;
-                const ObjectRefHandle          targetHandle = a_info->targetHandle;
-                const ObjectRefHandlePtr       targetRef(targetHandle);
+                const ObjectRefHandle          trapHandle = a_info->trapHandle;
+                const ObjectRefHandlePtr       trapRef(trapHandle);
                 const bool                     flag = (a_self->flags08 & 1) != 0;
                 const std::uint32_t            value50 = a_self->unk50;
                 ScriptEventSourceHolder* const events = GetScriptEventSourceHolder();
-                const TESTrapHitEvent          event{ targetRef, trapRef, 2, hitVec1, hitVec2, value50, motionType, flag };
+                const TESTrapHitEvent          event{ trapRef, targetRef, 2, hitVec1, hitVec2, value50, motionType, flag };
                 events->trapHitSource.SendEvent(&event);
             }
             a_self->lastHitTime = QueryPerformanceCounterTicks();
         }
 
-        trapRef->Slot59(a_info, a_self);
+        targetRef->Slot59(a_info, a_self);
     } else {
         *a_outFlag = true;
     }
