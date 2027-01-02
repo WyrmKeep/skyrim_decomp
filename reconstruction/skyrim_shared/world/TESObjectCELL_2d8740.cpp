@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2d8740 TESObjectCELL::PerformCellNodeAttach
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403e0000_3_f4.cpp:908 has the steps of PerformCellNodeAttach (found in a review after drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403e0000_3_f4.cpp:908 has steps similar to PerformCellNodeAttach (nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none
 #include "TESObjectCELL_2d8740.h"
 
@@ -29,7 +29,7 @@ void TESObjectCELL::PerformCellNodeAttach(TESObjectREFR* a_ref, NiNode* a_parent
         }
 
         Actor* const actor = a_ref->formType == FormType::ActorCharacter ? static_cast<Actor*>(a_ref) : nullptr;
-        // NOTE: original tests the object here only, after it was attached above
+        // NOTE: original asks for the 3D twice and tests the second answer only here. With a parent, a null one gets this far; without a parent it was already used above
         if (actor && actor != g_actor31df300 && object && !actor->IsDead(false)) {
             REFR_LIGHT* const light = a_ref->GetLight();
             if (light) {

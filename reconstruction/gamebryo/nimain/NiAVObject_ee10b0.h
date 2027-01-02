@@ -2,23 +2,26 @@
 // Code origin: original reconstruction from the pinned image listing; the class views follow the community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140dbd2f0.cpp:105 resembles NiAVObject::SetFlag (found by the origin check; nothing was adapted from it; CC0-1.0)
-// NiAVObject, NiObjectNET: EXE_RTTI
+// NiAVObject, NiObjectNET: STANDIN EXE_RTTI; partial views, their other virtual functions are left out
 // NiCollisionObject, NiNode, TESObjectREFR, NiPoint3, NiMatrix3, NiTransform, NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the constructor uses
-// x, y, z, entry, rotate, translate, scale, center, radius, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// name, controllers, extra, extraDataSize, maxSize, x, y, z, entry, rotate, translate, scale, center, radius, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kSelectiveUpdate, kSelectiveUpdateTransforms, kSelectiveUpdateController, kSelectiveUpdateRigid: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // lodMode, flags02, unk10A: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiTransform::MakeIdentity: GUESS(low); the name merged units give the callee, as skyrim_shared/refs/Projectile_7f8850.h
-// radiusBits, unk10, unk03C, kNoParentIndex, kFlag02Bit5, kFlag02Bit6, g_defaultBound331c4b8, SetFlag, a_mask, a_set: GUESS(low)
-// NiObject, NiPointer: from gamebryo/nimain/NiObject.h and gamebryo/nimain/NiPointer.h, labelled there
+// NiTransform::MakeIdentity: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/refs/Projectile_7f8850.h
+// radiusBits, unk2C, unk03C, kNoParentIndex, kFlag02Bit5, kFlag02Bit6, g_defaultBound331c4b8, SetFlag, a_mask, a_set: GUESS(low)
+// NiObject, NiPointer, BSFixedString: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSFixedString.h"
 #include "gamebryo/nimain/NiObject.h"
 #include "gamebryo/nimain/NiPointer.h"
 
 // The small types below are declared again because the constructor shows how each of their members starts, which the shared headers do not say.
+class NiExtraData;
+class NiTimeController;
 class TESObjectREFR;
 
 class NiCollisionObject : public NiObject
@@ -32,7 +35,12 @@ public:
     NiObjectNET();            // callee at 0xeeb940
     ~NiObjectNET() override;  // 00, callee at 0xeeabc0
 
-    std::uint8_t unk10[0x20];  // 10
+    BSFixedString     name;           // 10
+    NiTimeController* controllers;    // 18
+    NiExtraData**     extra;          // 20
+    std::uint16_t     extraDataSize;  // 28
+    std::uint16_t     maxSize;        // 2A
+    std::uint32_t     unk2C;          // 2C
 };
 static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 
@@ -76,7 +84,7 @@ public:
     union
     {
         float        radius;      // 0C
-        std::int32_t radiusBits;  // 0C, merged units test the radius as a whole number
+        std::int32_t radiusBits;  // 0C, the same four bytes as a whole number; a copied bound carries them over in that form
     };
 };
 static_assert(sizeof(NiBound) == 0x10, "NiBound size");

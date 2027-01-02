@@ -9,7 +9,7 @@
 // Takes health from the actor, scaled by the difficulty, and says whether the actor is dead afterwards.
 bool Actor::DamageHealth(float a_damage, Actor* a_attacker, bool a_unk3)
 {
-    if (IsInvulnerable() || TestBit(boolFlags, kUnkBit14)) {
+    if (IsInvulnerable() || TestBit(boolFlags, kIsInKillMoveBit)) {
         return false;
     }
 
@@ -18,8 +18,9 @@ bool Actor::DamageHealth(float a_damage, Actor* a_attacker, bool a_unk3)
     }
 
     float       change = -a_damage;
-    // NOTE: original passes here whether the player takes the damage; the declaration names the argument after damage that the player does
+    // guess: the last argument says whether the player takes the damage; the name it has in the included declaration may be the wrong way round
     const float multiplier = Function421cc0(g_player3230778->difficulty, static_cast<std::int32_t>(ActorValue::kHealth), this == g_actor31df300);
+    // NOTE: original turns the flag into a number and tests that number with a tolerance
     if (IsNearZero(a_unk3) || multiplier < 1.0f) {
         change *= multiplier;
     }

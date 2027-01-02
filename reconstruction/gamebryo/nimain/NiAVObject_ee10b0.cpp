@@ -16,6 +16,7 @@ NiAVObject::NiAVObject() :
     lastUpdatedFrameCounter(0),
     lodMode(0)
 {
+    // NOTE: original clears two bits of flags02 but never gives the member a first value, so its other bits stay as the memory had them
     flags02 &= ~kFlag02Bit6;
     flags = 0;
 

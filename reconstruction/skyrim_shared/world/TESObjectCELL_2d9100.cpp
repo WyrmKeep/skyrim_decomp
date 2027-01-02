@@ -6,7 +6,8 @@
 // Adapted bodies: none
 #include "TESObjectCELL_2d9100.h"
 
-// Keeps account of a reference of a loaded cell whose 3D moves, and of one whose object is large.
+// Keeps account of a reference of a loaded cell whose 3D is a node, and of one whose object is large.
+// guess: going by the name of the function, a 3D that is a node counts as one that moves.
 void TESObjectCELL::AddAnimatedRef(ObjectRefHandle a_ref)
 {
     AutoMemContext     context(kCellMemoryContext);

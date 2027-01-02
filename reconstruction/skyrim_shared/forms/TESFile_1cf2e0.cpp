@@ -41,6 +41,7 @@ bool TESFile::ReadChunkHeader()
         if (handle) {
             if (unk024 < unk020) {
                 count = (unk024 + kChunkHeaderSize > unk020) ? unk020 - unk024 : kChunkHeaderSize;
+                // NOTE: original gives the size of the copy also as the room for it, so the check of memcpy_s never fails
                 memcpy_s(&header, count, static_cast<char*>(handle) + unk024, count);
                 unk024 += count;
             }
