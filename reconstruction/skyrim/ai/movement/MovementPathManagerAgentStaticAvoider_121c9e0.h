@@ -3,13 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementPathManagerAgentStaticAvoider, MovementPathManagerAgent, IMovementPathManagerAgent, IMovementQueryDeltas, MovementMessageBlocked, MovementMessage, IMovementMessageInterface, IMovementControllerRegisterInterface, IMovementState, BSPathingCell, BSPathingRequest: EXE_RTTI STANDIN; only the members used here are declared, the bases between them are left out
 // BSPathingLocation, BSPathingLocation::location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, BSNavmeshInfo: CRASHLOGGER_PDB(59818@2026.10.24); as in MovementPathManagerAgentAvoidBox_122fb60.h
-// IMovementState::DoGetPathingLocation, IMovementMessageInterface::SendMessage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in MovementPathManagerAgentAvoidBox_122fb60.h
+// IMovementState::DoGetPathingLocation, IMovementMessageInterface::SendMessage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged MovementPathManagerAgentAvoidBox_122fb60.h and MovementAgentPathFollowerStandard_11d1e20.h
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, operator-=, operator+=, operator*, Unitize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiPoint3 is a partial view
 // MovementPathManagerAgentReturnData, AGENT_RESULT: EXE_RTTI; the enum as the merged MovementAgentNullTracker.h names it
 // AGENT_CONTINUE, AGENT_FAILED, AGENT_FAILED_NO_PATH: GUESS(low); as in MovementPathManagerAgentAvoidBox_122fb60.h
 // MovementPathManagerUpdateData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in MovementPathManagerAgentAvoidBox_122fb60.h
 // request: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in MovementPathManagerAgentStaticAvoider_121c810.h
-// errorDistanceThreshold, errorTimeThreshold: GUESS(low)
+// errorDistanceThreshold, errorTimeThreshold: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged MovementPathManagerAgentStaticAvoider_121c810.h
 // BSPathingAvoidNode, BSPathingAvoidNode::Point1, BSPathingAvoidNode::Point2, BSPathingAvoidNode::fRadius, BSPathingAvoidNode::fCost, BSPathingAvoidNode::eType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged CombatPath_8d9320.h
 // MovementManager, BSTSingletonExplicit, MovementManager::movementBlockedMessage, instance: as in MovementManager_11fd4f0.h, labelled there
 // IMovementState::DoGetLocation, IMovementControllerRegisterInterface::GetInterface, MovementPathManagerAgentStaticAvoider::Update, Slot01, Slot02, Slot03, GetPredictedLocation, unk04, unk0C, unk20, unkB8, unk00, time, result, MovementPathManagerAgentReturnData::location, radius, actorRadius, registerInterface, progress, avoidNodes: GUESS(low)
@@ -191,11 +191,8 @@ static_assert(offsetof(MovementPathManagerAgentReturnData, radius) == 0x38, "Mov
 class BSPathingAvoidNode
 {
 public:
-    BSPathingAvoidNode(const NiPoint3& a_point, float a_radius, float a_cost) : Point1(a_point), eType(0)
-    {
-        fRadius = a_radius;
-        fCost = a_cost;
-    }
+    // One place, as in the merged skyrim/ai/SpectatorPackage_7c1aa0.h.
+    BSPathingAvoidNode(NiPoint3 a_point, float a_radius, float a_cost) : Point1(a_point), fRadius(a_radius), fCost(a_cost), eType(0) {}
 
     NiPoint3      Point1;   // 00
     NiPoint3      Point2;   // 0C

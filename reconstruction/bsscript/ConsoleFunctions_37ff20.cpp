@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; sibling sources (fo4-private) through the merged bscore/BSTArray_ce0a20.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: LicenseRef-Author-Permission
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: BSTArray::Add after BSTArray::AddUnchecked and the destructor of BSTArrayAllocatorFunctor from the merged bscore/BSTArray_ce0a20.h (fo4-private@1b765c70 src/BSCore/BSTArray.h:332, author-permission); BSTArray::Clear after the clear of skyrim/interface/FreeFunction_90c750.h; BSTArray::~BSTArray as in the merged bscore/BSTArray.h (after CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427, MIT).
 // AddUninitialized: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTArray_ce0a20.h
