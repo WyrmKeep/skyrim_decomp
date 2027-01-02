@@ -1,8 +1,9 @@
 // Source exposure: mixed (community headers; the public Fallout 4 sibling through the included shared header; the pinned image listing).
 // Code origin: written from the pinned image listing; the read through the thread-safe handle follows TESFile::ReadFormHeader of TESFile.cpp.
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1cf2e0 TESFile::ReadChunkHeader
-// Adapted bodies: TESFile::ReadChunkHeader, the read step from skyrim_shared/forms/TESFile.cpp (TESFile::ReadFormHeader, CC0-1.0)
+// Adapted bodies: TESFile::ReadChunkHeader, the read step from skyrim_shared/forms/TESFile.cpp (TESFile::ReadFormHeader, CC0-1.0); TESFile::IsCompressed, from there too
 #include "TESFile_1cf2e0.h"
 
 #include <cstring>
@@ -13,6 +14,7 @@ namespace {
     const std::uint32_t kChunkHeaderSize = sizeof(ChunkHeader);
 }
 
+// Whether the data of the current record is stored compressed; that of the file header record never is.
 inline bool TESFile::IsCompressed() const
 {
     return currentform.form != g_tes4RecordType && (currentform.flags & kCompressedFlag) != 0;
@@ -26,7 +28,7 @@ bool TESFile::ReadChunkHeader()
     if (IsCompressed()) {
         const std::uint32_t offset = formoffset;
         if (!decompressedFormBuffer) {
-            Function1cee60(this);
+            Function1cee60();
         }
         if (decompressedFormBuffer && offset < decompressedFormBufferSize) {
             const ChunkHeader* stored = reinterpret_cast<const ChunkHeader*>(decompressedFormBuffer + offset);

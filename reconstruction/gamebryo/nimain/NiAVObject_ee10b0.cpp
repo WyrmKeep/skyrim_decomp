@@ -23,9 +23,9 @@ NiAVObject::NiAVObject() :
     world.MakeIdentity();
     previousWorld.MakeIdentity();
 
-    std::uint32_t updateFlags = flags;
-    updateFlags |= kSelectiveUpdate | kSelectiveUpdateTransforms | kSelectiveUpdateController;
-    flags = updateFlags;
-    flags &= ~kSelectiveUpdateRigid;
+    SetFlag(kSelectiveUpdate, true);
+    SetFlag(kSelectiveUpdateTransforms, true);
+    SetFlag(kSelectiveUpdateController, true);
+    SetFlag(kSelectiveUpdateRigid, false);
     flags02 &= ~kFlag02Bit5;
 }

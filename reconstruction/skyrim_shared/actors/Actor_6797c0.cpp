@@ -18,8 +18,9 @@ bool Actor::DamageHealth(float a_damage, Actor* a_attacker, bool a_unk3)
     }
 
     float       change = -a_damage;
+    // NOTE: original passes here whether the player takes the damage; the declaration names the argument after damage that the player does
     const float multiplier = Function421cc0(g_player3230778->difficulty, static_cast<std::int32_t>(ActorValue::kHealth), this == g_actor31df300);
-    if (!(std::fabs(static_cast<float>(a_unk3)) > 0.0001f) || multiplier < 1.0f) {
+    if (IsNearZero(a_unk3) || multiplier < 1.0f) {
         change *= multiplier;
     }
 
@@ -35,7 +36,7 @@ bool Actor::DamageHealth(float a_damage, Actor* a_attacker, bool a_unk3)
         if (IsTaskPoolRequired()) {
             g_taskQueue3242650->Function6675a0(kQueueDamageObject, this, a_damage);
         } else {
-            Function2e09d0(a_damage, false);
+            TESObjectREFR::DamageObject(a_damage, false);
         }
     }
     return IsDead(false);

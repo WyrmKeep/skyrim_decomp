@@ -1,13 +1,14 @@
 // Source exposure: mixed (community declarations; sibling sources through the included shared header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the class views follow the community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140dbd2f0.cpp:105 resembles NiAVObject::SetFlag (found by the origin check; nothing was adapted from it; CC0-1.0)
 // NiAVObject, NiObjectNET: EXE_RTTI
 // NiCollisionObject, NiNode, TESObjectREFR, NiPoint3, NiMatrix3, NiTransform, NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the constructor uses
 // x, y, z, entry, rotate, translate, scale, center, radius, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kSelectiveUpdate, kSelectiveUpdateTransforms, kSelectiveUpdateController, kSelectiveUpdateRigid: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // lodMode, flags02, unk10A: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiTransform::MakeIdentity: GUESS(low); the name merged units give the callee, as skyrim_shared/refs/Projectile_7f8850.h
-// radiusBits, unk10, unk03C, kNoParentIndex, kFlag02Bit5, kFlag02Bit6, g_defaultBound331c4b8: GUESS(low)
+// radiusBits, unk10, unk03C, kNoParentIndex, kFlag02Bit5, kFlag02Bit6, g_defaultBound331c4b8, SetFlag, a_mask, a_set: GUESS(low)
 // NiObject, NiPointer: from gamebryo/nimain/NiObject.h and gamebryo/nimain/NiPointer.h, labelled there
 #pragma once
 
@@ -17,6 +18,7 @@
 #include "gamebryo/nimain/NiObject.h"
 #include "gamebryo/nimain/NiPointer.h"
 
+// The small types below are declared again because the constructor shows how each of their members starts, which the shared headers do not say.
 class TESObjectREFR;
 
 class NiCollisionObject : public NiObject
@@ -70,9 +72,6 @@ static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
 class NiBound
 {
 public:
-    // Copies the sphere, its radius in both views.
-    NiBound(const NiBound& a_rhs) : center(a_rhs.center), radius(a_rhs.radius) { radiusBits = a_rhs.radiusBits; }
-
     NiPoint3 center;  // 00
     union
     {
@@ -101,6 +100,16 @@ public:
 
     NiAVObject();            // compared: 0xee10b0
     ~NiAVObject() override;  // 00
+
+    // Turns the flags of a mask on or off.
+    void SetFlag(std::uint32_t a_mask, bool a_set)
+    {
+        if (a_set) {
+            flags |= a_mask;
+        } else {
+            flags &= ~a_mask;
+        }
+    }
 
     NiNode*                      parent;                   // 030
     std::uint32_t                parentIndex;              // 038
