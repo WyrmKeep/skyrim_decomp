@@ -8,7 +8,7 @@
 // GFxSpriteDef, GFxSpriteDef::GFxSpriteDef: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxResource::GFxResource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GAtomicInt, GStringHash, GFxResourceKey, GFxResourceReport, GASExecuteTag: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GAtomicInt::GAtomicInt, GAtomicInt::Increment, GStringHash::GStringHash, GFxResourceID::kInvalid, GFxResourceID::value, GStringHash::table, GArrayLH::size, GArrayLH::capacity: GUESS(low)
+// GAtomicInt::GAtomicInt, GAtomicInt::Increment, GAtomicInt::Store, GAtomicInt::operator=, GAtomicInt::operator T, a_target, a_value, GStringHash::GStringHash, GFxResourceID::kInvalid, GFxResourceID::value, GStringHash::table, GArrayLH::size, GArrayLH::capacity: GUESS(low)
 // Adapted bodies: GFxResource::GFxResource follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxResource.cpp (MIT)
 #pragma once
 
@@ -30,6 +30,20 @@ public:
 
     // Adds one as a single atomic step.
     void Increment() { _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&value), 1); }
+
+    // Replaces the value with a single store that other threads can see.
+    T operator=(T a_value)
+    {
+        Store(&value, a_value);
+        return a_value;
+    }
+
+    // Reads the value afresh, because another thread may have changed it.
+    operator T() const { return value; }
+
+    // Writes a value that other threads read.
+    // volatile: the target is the volatile member below
+    static void Store(volatile T* a_target, T a_value) { *a_target = a_value; }
 
     // volatile: CommonLibSSE-NG (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) declares GAtomicValueBase::value volatile; the count is shared across loading threads
     volatile T value;  // 00
