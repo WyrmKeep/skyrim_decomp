@@ -15,6 +15,7 @@ sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tests')]
 import contrib
 import contrib_readiness
 import contrib_validation
+import record_store
 import test_contrib as fixtures
 from test_cookbook_notes import NOTE, good
 import test_match_gate as gate
@@ -224,6 +225,34 @@ class Preflight(fixtures.SubmitTests):
                 self.repo, [*new, self.unit[1]], 'HEAD')], [0x2000])
             self.assertEqual(list(contrib_validation.accepted_users(self.repo, new, 'HEAD')), [])
         self.assertLess(max(longest), 32_767)
+
+    def test_packed_and_loose_records_load_alike_and_a_missing_one_is_refused(self):
+        def record(rva):
+            report = {'contract_version': 2, 'function': {'symbol': f'f{rva:x}', 'size': 8}, 'checks': ['long']}
+            return dict(source=dict(compiled=f'{rva:x}.cpp', translation_unit=[f'{rva:x}.cpp']), notes='x',
+                        runs=[{'report': report}, {'report': report}])
+        build = self.repo / 'reports/toy'
+        build.mkdir(parents=True)
+        rvas = (0x2000, 0x1000)
+        functions = [dict(rva=rva, status='matched', report=f'reports/toy/{rva:#x}.json') for rva in rvas]
+        for rva in rvas:
+            (build / f'{rva:#x}.json').write_text(json.dumps(record(rva)))
+
+        def load():
+            return [(fn['rva'], kept['source'], kept['runs'][0]['report']['contract_version'],
+                     kept['runs'][0]['report']['function']['symbol'])
+                    for fn, kept in contrib_validation._accepted_records(self.repo)]
+        with patch('contrib_validation.progress_io.load', return_value=dict(functions=functions)):
+            (self.repo / 'data').mkdir(exist_ok=True)
+            (self.repo / 'data/progress.json').touch()
+            loose = load()
+            self.assertEqual(loose, [(rva, record(rva)['source'], 2, f'f{rva:x}') for rva in sorted(rvas)])
+            record_store.pack_build(build)
+            self.assertEqual(load(), loose)
+            self.assertEqual(load(), loose)
+            record_store.pack_path(build, '0x1000.json').unlink()
+            with self.assertRaisesRegex(ValueError, 'missing'):
+                load()
 
     def test_one_submission_loads_the_accepted_records_once_and_keeps_only_what_is_used(self):
         self.git('add', *self.unit)

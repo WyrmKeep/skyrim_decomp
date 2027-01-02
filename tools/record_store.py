@@ -178,6 +178,8 @@ def _unit_text(text):
         record = json.loads(text)
         run = (record.get('runs') or [{}])[0].get('report', {})
         report = {'source': run.get('source'), 'function': {'symbol': run.get('function', {}).get('symbol')}}
+        if 'contract_version' in run:
+            report['contract_version'] = run['contract_version']
         return json.dumps({'source': record.get('source'), 'runs': [{'report': report}],
                            'symbol_map': record.get('symbol_map', {})}, separators=(',', ':'))
     except (ValueError, AttributeError, TypeError, LookupError, RecursionError):
@@ -192,12 +194,14 @@ def _unit_shard(root, pack):
     The filename only bounds disk use. Bind the cached bytes to the exact compressed input we
     would decode, even after a checkout that preserves file stamps or a concurrent replacement.
     """
+    from local_paths import main_checkout_local
+
     try:
         raw = pack.read_bytes()
     except FileNotFoundError:
         return {}
     key = hashlib.sha256(raw).digest()
-    path = root / '.local' / 'record-units-v1' / pack.name
+    path = (main_checkout_local(root) or root / '.local') / 'record-units-v2' / pack.name
     try:
         cached = path.read_bytes()
         body = cached[32:]
@@ -230,7 +234,8 @@ def read_many(root, paths, *, unit_fields=False):
 
     The same answers as `is_file` and `read_text` one at a time. For a large part of the store that way costs
     several file-system calls per record, and unpacks a shard again whenever the order comes back to it.
-    With unit_fields, packed matches may be reduced to source, first-run source and symbol, and symbol_map.
+    With unit_fields, packed matches may be reduced to source, symbol_map, and the first run's source, symbol and
+    contract version.
     """
     root = Path(root)
     packed, loose = {}, {}

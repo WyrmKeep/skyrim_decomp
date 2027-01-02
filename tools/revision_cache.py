@@ -114,7 +114,7 @@ def read(root, namespace, key):
         return None
 
 
-def save(root, namespace, key, value):
+def save(root, namespace, key, value, keep=None):
     base = directory(root) / namespace
     path = None
     try:
@@ -123,6 +123,10 @@ def save(root, namespace, key, value):
             path = Path(out.name)
             json.dump(value, out)
         os.replace(path, base / (key + '.json'))
+        if keep is not None:
+            stamped = sorted(((old.stat().st_mtime_ns, old) for old in base.glob('*.json')), reverse=True)
+            for _, old in stamped[keep:]:
+                old.unlink(missing_ok=True)
     except OSError:
         pass  # A read-only checkout still runs all checks.
     finally:

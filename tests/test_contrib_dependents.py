@@ -174,6 +174,35 @@ class DependentChecks(unittest.TestCase):
             self.git('add', '.')
             self.assertEqual(dependents.recheck(self.ctx, changes, self.git('write-tree'))['units'], 0)
 
+    def test_includers_are_the_same_from_the_cache_and_follow_the_sources(self):
+        self.commit_all()
+        scan = dependents._scan_includers
+        expected = {'Widget.h': [self.unit], 'Shared.cpp': [self.header]}
+        with patch('contrib_dependents._scan_includers', side_effect=scan) as scans:
+            self.assertEqual(dependents.includers(self.repo, 'HEAD'), expected)
+            self.assertEqual(dependents.includers(self.repo, 'HEAD'), expected)
+            self.assertEqual(scans.call_count, 1)
+            self.write(self.other, '#include "Widget.h"\n')
+            self.git('add', '.')
+            tree = self.git('write-tree')
+            self.assertEqual(dependents.includers(self.repo, tree), expected | {'Widget.h': [self.other, self.unit]})
+            self.assertEqual(dependents.includers(self.repo, 'HEAD'), expected)
+            self.assertEqual(scans.call_count, 2)
+            self.write(self.other, '#include WIDGET\n')
+            self.git('add', '.')
+            tree = self.git('write-tree')
+            self.assertIsNone(dependents.includers(self.repo, tree))
+            self.assertIsNone(dependents.includers(self.repo, tree))
+
+    def test_only_the_newest_includer_maps_stay_on_disk(self):
+        self.commit_all()
+        for number in range(dependents.KEPT_INCLUDER_MAPS + 2):
+            self.write(self.other, f'#include "Other{number}.h"\n')
+            self.git('add', '.')
+            self.assertIn(f'Other{number}.h', dependents.includers(self.repo, self.git('write-tree')))
+        kept = list((self.repo / '.local/revision-cache/includers').glob('*.json'))
+        self.assertEqual(len(kept), dependents.KEPT_INCLUDER_MAPS)
+
     def test_mixed_batch_rechecks_the_shared_edit_without_walking_unrelated_files(self):
         self.commit_all()
         unit, header = 'reconstruction/toy/New.cpp', 'reconstruction/toy/New.h'

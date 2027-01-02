@@ -135,7 +135,7 @@ class RecordStoreTests(unittest.TestCase):
             return dict(rs.read_many(self.root, [path], unit_fields=True))
 
         expected = scan()
-        directory = self.root / '.local/record-units-v1'
+        directory = self.root / '.local/record-units-v2'
         cached, = directory.iterdir()
         good = cached.read_bytes()
         for damaged in (good[:20], good[:-1] + bytes([good[-1] ^ 1])):

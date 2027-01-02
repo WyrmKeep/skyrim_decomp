@@ -1,6 +1,7 @@
 """Recheck accepted functions in units that include edited reconstruction source."""
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
+import hashlib
 import os
 from pathlib import Path
 import posixpath
@@ -85,6 +86,44 @@ def source_tree(ctx, head, work):
 INCLUDE = re.compile(rb'#\s*include\s*(?:"([^"]+)"|<([^>]+)>)')
 
 
+# An include can start after a UTF-8 BOM. Also find a directive word split
+# by a line splice, so an incomplete directive falls back to the full scan.
+INCLUDE_LINES = r'#[[:space:]]*include|#[[:space:]]*[a-z]*\\' + '\r?$'
+KEPT_INCLUDER_MAPS = 3
+
+
+def _scan_includers(repo, revision, folders):
+    found = subprocess.run(['git', 'grep', '-z', '-I', '-E', INCLUDE_LINES, revision, '--', *folders],
+                           cwd=repo, capture_output=True)
+    if found.returncode not in (0, 1):
+        return None
+    names = {}
+    for line in found.stdout.splitlines():
+        where, _, text = line.partition(b'\0')
+        include = INCLUDE.search(text)
+        if not include:  # an include spelled through a macro or a continued line: let the full recheck resolve it
+            return None
+        name = os.fsdecode(posixpath.basename(posixpath.normpath(include[1] or include[2])))
+        names.setdefault(name, set()).add(os.fsdecode(where.partition(b':')[2]))
+    return {name: sorted(files) for name, files in names.items()}
+
+
+def includers(repo, revision):
+    from ci_target_hash_check import SOURCE_DIRS
+    import revision_cache
+
+    trees = subprocess.run(['git', 'ls-tree', revision, '--', *SOURCE_DIRS], cwd=repo, capture_output=True)
+    if trees.returncode or not trees.stdout:
+        return _scan_includers(repo, revision, SOURCE_DIRS)
+    key = hashlib.sha256(b'\0'.join([b'includers-v1', INCLUDE_LINES.encode(), INCLUDE.pattern, trees.stdout])).hexdigest()
+    names = revision_cache.read(repo, 'includers', key)
+    if not isinstance(names, dict):
+        names = _scan_includers(repo, revision, SOURCE_DIRS)
+        if names is not None:
+            revision_cache.save(repo, 'includers', key, names, keep=KEPT_INCLUDER_MAPS)
+    return names
+
+
 def unused_additions(ctx, head, changes):
     """Check whether files outside the supplied additions name them in the given revision.
 
@@ -94,25 +133,8 @@ def unused_additions(ctx, head, changes):
     """
     if not all(status == 'A' for status in changes.values()):
         return False
-    added = {posixpath.basename(name).encode() for name in changes}
-    from ci_target_hash_check import SOURCE_DIRS
-
-    # An include can start after a UTF-8 BOM. Also find a directive word split
-    # by a line splice, so an incomplete directive falls back to the full scan.
-    pattern = r'#[[:space:]]*include|#[[:space:]]*[a-z]*\\' + '\r?$'
-    found = subprocess.run(['git', 'grep', '-z', '-I', '-E', pattern, head or 'HEAD',
-                            '--', *SOURCE_DIRS], cwd=ctx.repo, capture_output=True)
-    if found.returncode not in (0, 1):
-        return False
-    for line in found.stdout.splitlines():
-        where, _, text = line.partition(b'\0')
-        include = INCLUDE.search(text)
-        if not include:  # an include spelled through a macro or a continued line: let the full recheck resolve it
-            return False
-        name = posixpath.basename(posixpath.normpath(include[1] or include[2]))
-        if name in added and os.fsdecode(where.partition(b':')[2]) not in changes:
-            return False
-    return True
+    names = includers(ctx.repo, head or 'HEAD')
+    return names is not None and all(set(names.get(posixpath.basename(name), ())) <= changes.keys() for name in changes)
 
 
 def affected_units(root, records, changes, *, scan_additions=True):

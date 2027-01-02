@@ -339,11 +339,16 @@ def _accepted_records(root):
         return
     functions = sorted((fn for fn in progress_io.load(path)['functions']
                         if fn.get('status') == 'matched' and fn.get('report')), key=lambda fn: fn['rva'])
-    from sparse_checkouts import reports
-    for fn, (_name, record) in zip(functions, reports(root, [fn['report'] for fn in functions])):
-        if record is None:
+    import record_store
+    from sparse_checkouts import active, reports
+    wanted = [fn['report'] for fn in functions]
+    found = (reports(root, wanted) if active(root) else
+             ((name, json.loads(text)) for name, text in record_store.read_many(root, wanted, unit_fields=True)))
+    records = {name: _slim(record) for name, record in found if record is not None}
+    for fn in functions:
+        if fn['report'] not in records:
             raise ValueError('accepted companion report is missing')
-        yield fn, _slim(record)
+        yield fn, records[fn['report']]
 
 
 def _slim(record):
