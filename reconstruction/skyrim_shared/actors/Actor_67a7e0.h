@@ -30,12 +30,15 @@
 // context, wantState, fallStartHeight, fallTime, swimFloatHeight, bhkCharacterController::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as the merged bshavok/bhkCharacterController_675110.h has them
 // Actor::DamageHealth, IsMovementAnimationDriven, SwimsOnly, UpdateCachedValueData_1405ED420, StopMovement, TESObjectREFR::MakeInventoryChanges, GetWaterHeight, ActorProcess::GetCurrentPackage, BuildSoundDataFromDescriptor, GetSoundHandleByName: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActionInput, ActionInput::source, ActionInput::target, ActionInput::action, ActionOutput, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, BGSActionData, BGSActionData::flags, TESActionData, Process: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/actors/Actor_693200.h
-// SetSound, SetWeaponAttackSound, GetWeapon, UpdateCombatData, DoGetMoveModeBits, GetPackageThatIsRunning, SetBreathTimer, GetGreetingTimer, SetGreetingTimer, CalculateProcedureType, SetLocReference, GetState, TryQueueLightRemove, GetTimeScale, GetDefaultObject, GamePlayFormulas, SwimBreathDamage: GUESS(low); the names merged units give the functions at the addresses noted beside them
+// SetSound, SetWeaponAttackSound, GetWeapon, UpdateCombatData, DoGetMoveModeBits, GetPackageThatIsRunning, SetBreathTimer, GetGreetingTimer, SetGreetingTimer, CalculateProcedureType, SetLocReference, GetState, TryQueueLightRemove, AddTrackedDamage, GetTimeScale, GetDefaultObject, GamePlayFormulas, SwimBreathDamage: GUESS(low); the names merged units give the functions at the addresses noted beside them
 // SpawnParticle_4aeaf0, GetWaterType_2bf3e0, g_splashModel_20a94e8, g_splashLargeScale_20a9500: GUESS(low); as in the merged skyrim_shared/world/BGSWaterCollisionManager_5249c0.h
 // g_player3230778, g_actor31df300, g_playerCamera31a5478, g_shadowSceneNode, g_ui219e5c0, g_tes32303b8, g_calendar21a05d0, g_frameTime3275608: GUESS(low); the names merged units give these globals
 // g_drowningSound191c430, g_splashSound191c448, g_flag331ec20, g_surfacingTime20a8c30, g_swimFloatHeight20b6e18: GUESS(low)
 // ReferenceLight, ReferenceLight::light, TestBit, IsDown, IsInBleedout, IsForcedToSneak, CanBreathe, SetBoolBit, SetBoolFlag, GetRunningPackage, GetHoursSince, damageForm, fallSpeed, ignoredGroup, ignoresGroup, kObjectCount: GUESS(low)
 // kInWaterBit, kSurfacedBit, kPlayerTeammateBit, kStartBleedoutBit, kUnderwaterBit, kSupportBit, kSwimmingFlagBit, kSwimsBit, kFliesBit, kWalksBit, kAlwaysSneakBit, kUnkFlags6, kSwimMode: GUESS(low)
+// Function674030, Function2e09d0, Function560f50, kUnkBit14, kEssentialBit, kProtectedBit: GUESS(low)
+// GetEssential: GUESS(low); the name and body of the merged skyrim_shared/actors/Character_674000.cpp
+// Actor::ModActorValue, ACTOR_VALUE_MODIFIER, kDamage, kAlive, PlayerCharacter::difficulty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SlotNN, unkNN, FunctionNN, ActorHandle, ActorPtr, the parameters: GUESS(low)
 #pragma once
 
@@ -447,6 +450,7 @@ public:
     void                    Set3DUpdateFlag(std::uint32_t a_flags);             // callee at 0x724600
     void                    Function727240(bool a_value);                       // callee at 0x727240, asks for another update
     void                    Function727550();                                   // callee at 0x727550
+    void                    AddTrackedDamage(const void* a_source, float a_damage);  // callee at 0x6eaf00
 
     std::uint8_t unk00[0x48];  // 00
     float        deathTime;    // 48
@@ -456,6 +460,8 @@ static_assert(offsetof(AIProcess, deathTime) == 0x48, "AIProcess::deathTime offs
 class CombatController
 {
 public:
+    void Function560f50(Actor* a_attacker, float a_damage);  // callee at 0x560f50, tells the fight who did the damage
+
     std::uint8_t unk00[0x34];  // 00
     bool         unk34;        // 34, whether the fighter keeps low
 };
@@ -542,6 +548,7 @@ public:
 
     void              Function1e5f50(bool a_set);                                   // callee at 0x1e5f50, sets or clears form flag 16
     InventoryChanges* MakeInventoryChanges();                                       // callee at 0x22b2e0
+    void              Function2e09d0(float a_amount, bool a_force);                 // callee at 0x2e09d0, damages the placed object itself
     ReferenceLight*   Function2e7560();                                             // callee at 0x2e7560
     void              Function2ef9e0(TESBoundObject* a_object, bool a_leftHand);    // callee at 0x2ef9e0, guess: shows a held object again
     void              Function2efc00(bool a_leftHand);                              // callee at 0x2efc00
@@ -581,6 +588,11 @@ enum class ActorValue : std::uint32_t
     kWaterWalking = 58,
 };
 
+enum class ACTOR_VALUE_MODIFIER : std::uint32_t
+{
+    kDamage = 2,
+};
+
 class ActorValueOwner
 {
 public:
@@ -606,6 +618,7 @@ enum class SIT_SLEEP_STATE : std::uint32_t
 
 enum class ACTOR_LIFE_STATE : std::uint32_t
 {
+    kAlive = 0,
     kDying = 1,
     kUnconcious = 3,
     kEssentialDown = 7,
@@ -690,6 +703,9 @@ public:
 
     // Bits of boolFlags, by number.
     static constexpr std::uint32_t kStartBleedoutBit = 6;
+    static constexpr std::uint32_t kUnkBit14 = 14;
+    static constexpr std::uint32_t kEssentialBit = 18;
+    static constexpr std::uint32_t kProtectedBit = 19;
     static constexpr std::uint32_t kUnderwaterBit = 31;
 
     virtual void SlotA2(); virtual void SlotA3(); virtual void SlotA4(); virtual void SlotA5();
@@ -713,6 +729,7 @@ public:
 
     bool           Function3ccaa0() const;                                                      // callee at 0x3ccaa0, whether the actor sneaks
     bool           SwimsOnly() const;                                                           // callee at 0x673ac0
+    bool           Function674030(Actor* a_attacker);                                           // callee at 0x674030
     void           UpdateCombatData();                                                          // callee at 0x675600
     bool           DamageHealth(float a_damage, Actor* a_attacker, bool a_unk3);                // callee at 0x6797c0
     bool           IsMovementAnimationDriven() const;                                           // callee at 0x687ac0
@@ -724,6 +741,7 @@ public:
     bool           Function6ae890(bool a_swim);                                                 // callee at 0x6ae890, starts or stops swimming; whether that changed something
     void           Function6b5520();                                                            // callee at 0x6b5520
     void           Function6b72c0();                                                            // callee at 0x6b72c0
+    void           ModActorValue(ACTOR_VALUE_MODIFIER a_modifier, ActorValue a_akValue, float a_value, Actor* a_source);  // callee at 0x6c5220
     TESObjectWEAP* GetWeapon(bool a_left);                                                      // callee at 0x6ca140
     bool           IsAttacking() const;                                                         // callee at 0x6cb920
 
@@ -770,6 +788,17 @@ public:
 
     bool IsPlayerTeammate() const { return TestBit(boolBits, kPlayerTeammateBit); }
 
+    // Whether the actor cannot be killed; protected actors, whom the player can kill, count on demand. The function at 0x674000.
+    bool GetEssential(bool a_includeProtected) const
+    {
+        const std::uint32_t flags = boolFlags;
+        const bool          essential = TestBit(flags, kEssentialBit);
+        if (essential || !a_includeProtected) {
+            return essential;
+        }
+        return TestBit(flags, kProtectedBit);
+    }
+
     std::uint32_t     boolBits;             // 0E8
     std::uint32_t     unk0EC[3];            // 0EC
     AIProcess*        currentProcess;       // 0F8
@@ -799,7 +828,11 @@ class PlayerCharacter : public Actor
 {
 public:
     bool Function749bd0(Actor* a_actor);  // callee at 0x749bd0, whether a_actor follows the player
+
+    std::uint32_t unk280[546];  // 280
+    std::int32_t  difficulty;   // B08
 };
+static_assert(offsetof(PlayerCharacter, difficulty) == 0xB08, "PlayerCharacter::difficulty offset");
 
 class PlayerCamera
 {
