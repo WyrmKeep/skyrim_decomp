@@ -10,7 +10,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141160000_4_f2_mbsscraparray-bstarray.cpp declares CombatBehaviorContextMelee::reach (read for names only; no code was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410e0000_1_f5_mbsuntypedpointerhandle-nipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:229 resembles CombatAimController::operator new (operatornew in the origin check) (found by a similarity scan after drafting; other parts of that file were read, this one was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ff0000_1_f4_mnipoint3copy.cpp:190 resembles CombatAimController::GetAttacker (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140890000_8_o2.cpp:358 resembles CombatAimController::GetTarget (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none
 // CombatBehaviorThread, g_currentThread_tls_0x6a0: from the merged header CombatBehaviorThread.h, labelled there
 // ActorEquipManager::GetSingleton, ActorEquipManager::EquipObject, ActorEquipManager::EquipSpell, DIALOGUE_TYPE::kCombat, DIALOGUE_DATA::Subtype, DIALOGUE_DATA::Subtype::kAttack, DIALOGUE_DATA::Subtype::kPowerAttack, DIALOGUE_DATA::Subtype::kBash: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -25,8 +24,6 @@
 // CurrentController, Pathing::MakePathingLocation, CombatPath::GetPathingRequest, CombatPath::Update, CombatPath::Start, CombatPath::Stop, CombatPath::GetPathDestination, CombatPath::AddAvoidNode, CombatPath::CalculateSpeed, CombatPathUtilities::CreatePath, CombatPathUtilities::CreateStraightPath, CombatPathUtilities::CreateRotatePath, CombatPathUtilities::CreateFlyingAttackPath, CombatPathUtilities::CreateOrbitPath, CombatBehaviorEquipContext::slot, CombatBehaviorEquipContext::item, CombatBehaviorEquipContext::equipped, CombatBehaviorContextMelee::CheckAttackRange, CombatBehaviorContextMelee::StartAttack, CombatBehaviorContextMelee::reach, CombatTargetLocation::CheckAngle, CombatBehaviorContextCloseMovement::CheckOutOfRange, CombatBehaviorContextCloseMovement::CheckOutOfPosition, CombatBehaviorContextCloseMovement::CheckShouldStop, CombatBehaviorContextCloseMovement::aimController, CombatBehaviorContextCloseMovement::targetLocation, CombatBehaviorContextBlock::CheckStopBlocking, CombatAnimation::Execute, CombatTargetMapUtilities::ReserveCurrentLocation, CombatAimController::SetAim, CombatAimController::GetTarget, CombatAimController::GetAttacker, CombatAimController::aimLocation, CombatAimController::targetHandle, CombatAimController::priority, CombatAimController::ownerID, CombatTrackTargetAimController::maxDistance, CombatTrackTargetAimController::trackLastSeen, CombatCoverLocation::coverLocation, CombatCoverLocation::attackLocation, CombatBehaviorContextCover::coverLocation, CombatBehaviorContextFlankingMovement::CheckShouldStalk, CombatBehaviorContextFlankingMovement::CheckShouldStop, CombatBehaviorContextFlankingMovement::targetLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members are spelled there with a type prefix (spPath, fReach)
 // CombatPathUtilities, CombatTargetMapUtilities: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; only the members used here are declared
 // CombatManager::StartDialogue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there a member of CombatDialogueManager
-// CombatPathSpeedController: EXE_RTTI
-// CombatPath::SetSpeedController, CombatAimController::Function80a280, a_controller: GUESS(low)
 #pragma once
 
 #include "CombatBehaviorThread.h"
@@ -99,8 +96,6 @@ extern Pathing* g_pathing31df208;  // data at 0x31df208
 
 class BSPathingAvoidNode;
 
-class CombatPathSpeedController;
-
 class CombatPathingRequest
 {
 public:
@@ -127,7 +122,6 @@ public:
     void Stop();    // callee at 0x8d91d0
     bool GetPathDestination(BSPathingLocation& a_location) const;  // callee at 0x8d9290
     void AddAvoidNode(const BSPathingAvoidNode& a_node);           // callee at 0x8d9320
-    void SetSpeedController(CombatPathSpeedController* a_controller);  // callee at 0x8d9500
     // How fast the actor moves with a speed and a direction of the path system.
     static float CalculateSpeed(Actor* a_actor, std::uint32_t a_speed, std::uint32_t a_direction);  // callee at 0x8d9bb0
 
@@ -298,7 +292,6 @@ public:
     static void* operator new(std::size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     void SetAim(const NiPoint3& a_point);                  // callee at 0x80a250
-    void Function80a280();                                 // callee at 0x80a280
 
     CombatActorRef GetTarget() const
     {
