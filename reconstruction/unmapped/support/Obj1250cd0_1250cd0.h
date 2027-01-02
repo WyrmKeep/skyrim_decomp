@@ -7,6 +7,8 @@
 #include <cstddef>
 #include <cstdint>
 
+struct NiPoint3;
+
 struct ArrayStorage1250cd0 {
     std::uint8_t unk00[0x10];
 
@@ -37,6 +39,7 @@ struct Obj1250cd0 {
     float        field2C;  // 2C
 
     Obj1250cd0();  // compared: 0x1250cd0
+    void Function1250ec0(const NiPoint3& a_goal, const NiPoint3& a_current, float a_time);  // callee at 0x1250ec0
 };
 static_assert(offsetof(Obj1250cd0, field18) == 0x18, "Obj1250cd0::field18");
 static_assert(offsetof(Obj1250cd0, field1C) == 0x1C, "Obj1250cd0::field1C");

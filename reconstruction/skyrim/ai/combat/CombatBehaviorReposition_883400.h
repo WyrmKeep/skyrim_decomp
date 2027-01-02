@@ -6,15 +6,24 @@
 // CombatBehaviorThread, g_currentThread_tls_0x6a0: from the merged header CombatBehaviorThread.h, labelled there
 // CombatBehaviorAdvance, CombatBehaviorReposition: EXE_RTTI STANDIN; only the members used here are declared, the bases between them are left out
 // CombatBehaviorAdvance::Enter, CombatBehaviorReposition::Enter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CombatBehaviorAdvance::path, CombatBehaviorAdvance::aimController, CombatBehaviorAdvance::search, CombatBehaviorAdvance::searchResult: GUESS(low)
 #pragma once
 
 #include "CombatPath.h"
+
+class CombatTargetLocationSearch;
+class CombatTargetLocationSearchResult;
 
 // Moves an actor up to its place at the target.
 class CombatBehaviorAdvance
 {
 public:
-    void Enter();  // callee at 0x882ab0
+    void Enter();  // compared: 0x882ab0
+
+    NiPointer<CombatPath>                       path;           // 00
+    NiPointer<CombatTrackTargetAimController>   aimController;  // 08
+    NiPointer<CombatTargetLocationSearch>       search;         // 10
+    NiPointer<CombatTargetLocationSearchResult> searchResult;   // 18
 };
 
 class CombatBehaviorReposition : public CombatBehaviorAdvance
